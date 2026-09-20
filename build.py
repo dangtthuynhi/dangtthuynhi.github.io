@@ -21,7 +21,7 @@ CSS = """
   body {
     margin: 0 auto; padding: 2.5rem 1.25rem 5rem;
     background: var(--bg); color: var(--fg);
-    font-family: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, "Times New Roman", serif;
+    font-family: "Lora", "Noto Serif", Georgia, "Times New Roman", "Segoe UI", serif;
     font-size: 1.125rem; line-height: 1.85; max-width: 38rem;
     word-break: break-word;
   }
@@ -44,7 +44,7 @@ CSS = """
   }
   .an strong { color: var(--fg); }
   .sticky, .chat {
-    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-family: "Roboto Mono", "Noto Sans Mono", "DejaVu Sans Mono", Consolas, monospace;
     font-size: 0.95rem; color: var(--muted); margin: 0 0 0.6rem 1.2rem;
   }
   .chat b { color: var(--fg); font-weight: 600; }
@@ -74,12 +74,17 @@ CSS = """
   }
 """
 
+FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Roboto+Mono:wght@400;700&display=swap">"""
+
 PAGE = """<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Gravity Between Us | LenaMiu — {heading}</title>
+{fonts}
 <style>{css}</style>
 </head>
 <body>
@@ -132,7 +137,7 @@ def build():
         nav.append('<a href="index.html">Mục lục</a>')
         if idx < len(parts) - 1:
             nav.append('<a href="%s">%s →</a>' % (fname(parts[idx+1][0]), parts[idx+1][1]))
-        page = PAGE.format(css=CSS, heading=heading, desc=desc, body=body, nav="\n  ".join(nav))
+        page = PAGE.format(fonts=FONTS, css=CSS, heading=heading, desc=desc, body=body, nav="\n  ".join(nav))
         open(os.path.join(ROOT, fname(num)), "w", encoding="utf-8").write(page)
 
     items = "\n".join(
@@ -144,6 +149,7 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Gravity Between Us | LenaMiu</title>
+%s
 <style>%s
   .toc { list-style: none; padding: 0; margin: 0; }
   .toc li { margin-bottom: 0.75rem; }
@@ -175,7 +181,7 @@ def build():
 
 </body>
 </html>
-""" % (CSS, items, parts[-1][1].lower())
+""" % (FONTS, CSS, items, parts[-1][1].lower())
     open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index)
     print("Da build %d chuong." % len(parts))
 
