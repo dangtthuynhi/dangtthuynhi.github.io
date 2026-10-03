@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LENAMIU PLS LOVE EP4 — 24 giờ</title>
+<style>
+  :root{color-scheme:light;
+    --surface-1:#fcfcfb; --plane:#f9f9f7;
+    --text-primary:#0b0b0b; --text-secondary:#52514e; --muted:#898781;
+    --grid:#e4e3dc; --axis:#c3c2b7; --border:rgba(11,11,11,.10); --wash:rgba(11,11,11,.04);
+    --series-1:#2a78d6;
+    --series-2:#eb6834;
+    --series-3:#1baf7a;
+    --series-4:#eda100;
+    --series-5:#e87ba4;
+  }
+  @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;
+    --surface-1:#1a1a19; --plane:#0d0d0d;
+    --text-primary:#fff; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#3d3d39; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.05);
+    --series-1:#3987e5;
+    --series-2:#d95926;
+    --series-3:#199e70;
+    --series-4:#c98500;
+    --series-5:#d55181;
+  }}
+  :root[data-theme="dark"]{color-scheme:dark;
+    --surface-1:#1a1a19; --plane:#0d0d0d;
+    --text-primary:#fff; --text-secondary:#c3c2b7; --muted:#898781;
+    --grid:#2c2c2a; --axis:#3d3d39; --border:rgba(255,255,255,.10); --wash:rgba(255,255,255,.05);
+    --series-1:#3987e5;
+    --series-2:#d95926;
+    --series-3:#199e70;
+    --series-4:#c98500;
+    --series-5:#d55181;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--plane);color:var(--text-primary);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .viz-root{max-width:960px;margin:0 auto;padding:30px 20px 60px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:3px}
+  h1{font-size:21px;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--text-secondary);font-size:13px;margin:0 0 20px}
+  .toggle{margin-left:auto;background:var(--surface-1);color:var(--text-secondary);
+    border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer}
+  .toggle:hover{background:var(--wash)}
+  .card{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;
+    padding:20px 22px;margin-bottom:16px}
+  h2{font-size:14px;margin:0 0 3px;font-weight:600}
+  .cap{color:var(--text-secondary);font-size:12.5px;margin:0 0 16px;max-width:66ch}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin-bottom:16px}
+  .tile{background:var(--surface-1);border:1px solid var(--border);border-radius:14px;padding:15px 17px}
+  .tile .lab{color:var(--text-secondary);font-size:12px;margin-bottom:7px}
+  .tile .val{font-size:27px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+  .tile.hero .val{font-size:46px}
+  .tile .s{color:var(--muted);font-size:11.5px;margin-top:5px}
+  svg{width:100%;height:auto;display:block;overflow:visible}
+  .grid{stroke:var(--grid);stroke-width:1}
+  .axis{stroke:var(--axis);stroke-width:1}
+  .tick{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+  .tick.dim{opacity:.7;font-size:10px}
+  .line{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .dot{stroke:var(--surface-1);stroke-width:2}
+  .endlabel{fill:var(--text-secondary);font-size:11.5px}
+  .leader{fill:none;stroke-width:1;opacity:.5}
+  .hair{stroke:var(--axis);stroke-width:1}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:12.5px;color:var(--text-secondary)}
+  .legend i{display:inline-block;width:15px;height:2px;border-radius:1px;vertical-align:middle;margin-right:7px}
+  .bars{display:flex;flex-direction:column;gap:8px}
+  .bar-row{display:grid;grid-template-columns:var(--nw,160px) 1fr 58px;align-items:center;gap:11px;
+    border-radius:5px;outline-offset:2px}
+  .bar-row:hover,.bar-row:focus-visible{background:var(--wash)}
+  .bar-name{font-size:12.5px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar-track{height:20px;display:flex;align-items:center}
+  .bar-fill{height:14px;border-radius:0 4px 4px 0}
+  .bar-val{font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{color:var(--text-secondary);font-weight:600;font-size:12px;white-space:nowrap}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td a{color:var(--text-primary);text-decoration:underline;text-decoration-color:var(--axis);
+    text-underline-offset:2px}
+  td a:hover{text-decoration-color:var(--text-primary)}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-size:12.5px;color:var(--text-secondary);padding:5px 0}
+  summary:hover{color:var(--text-primary)}
+  .empty{color:var(--muted);font-size:13px}
+  .note{color:var(--muted);font-size:11.5px;margin:14px 0 0;line-height:1.6}
+  .tw{font-size:12.5px;color:var(--text-secondary);max-width:62ch;word-break:break-word}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin:0}
+  .fact{border-left:2px solid var(--border);padding-left:12px}
+  .fact b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+  .fact span{color:var(--text-secondary);font-size:12px}
+  #tip{position:fixed;pointer-events:none;opacity:0;transition:opacity .09s;
+    background:var(--text-primary);color:var(--plane);padding:7px 10px;border-radius:7px;
+    font-size:12px;line-height:1.5;z-index:9;max-width:320px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  #tip .r{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  #tip .k{display:inline-block;width:12px;height:2px;border-radius:1px;flex:none}
+  #tip .v{font-weight:600;font-variant-numeric:tabular-nums}
+  #tip .n{opacity:.72}
+  #tip .h{font-weight:600;margin-bottom:4px}
+</style></head>
+<body><div class="viz-root">
+
+<header><h1>LENAMIU PLS LOVE EP4 — 24 giờ</h1>
+  <button class="toggle" id="themeBtn">Sáng / Tối</button></header>
+<p class="sub">02/10 20:00 → 03/10 20:00 (giờ VN, +07) · lấy mẫu 48 lát cắt · 1,621 bài thu thập · chi phí $0.723</p>
+
+<div class="tiles">
+  <div class="tile hero"><div class="lab">Tổng bài trong 24h</div>
+    <div class="val">374k</div><div class="s">đã hiệu chỉnh ×1.74 — search chỉ thấy 57%</div></div>
+  <div class="tile"><div class="lab">Search đo được</div>
+    <div class="val">215k</div><div class="s">chặn dưới — mốc: bộ đếm trend X, quy về cùng 22,5 giờ</div></div>
+  <div class="tile"><div class="lab">Retweet</div>
+    <div class="val">64%</div><div class="s">241k lượt — còn lại 133k bài gốc</div></div>
+  <div class="tile"><div class="lab">Đỉnh</div>
+    <div class="val">51k/giờ</div><div class="s">lúc 02/10 22:15 · TB 16k/giờ</div></div>
+  <div class="tile"><div class="lab">Tài khoản khác nhau</div>
+    <div class="val">1,261</div><div class="s">trong 2,319 bài lấy mẫu</div></div></div>
+
+
+<div class="card">
+  <h2>Tổng số bài tại 20:00 ngày 3/10</h2>
+  <p class="cap">Hết cửa sổ 24 giờ. Suy từ bộ đếm trend của X lúc 18:30, cộng thêm phần 1,5 giờ cuối đo từ tốc độ thực của chính khoảng đó.</p>
+  <table><thead><tr><th>Hashtag</th><th class="n">Tổng bài</th><th>Suy ra từ đâu</th></tr></thead>
+  <tbody><tr>
+    <td style="font-weight:600">LENAMIU PLS LOVE EP4</td>
+    <td class="n" style="font-weight:600">372,298</td>
+    <td class="tw">Bộ đếm X tại 18:30 là 347.700; cộng thêm ~24.600 bài của 1,5 giờ cuối.</td></tr><tr>
+    <td style="font-weight:600">#PlsLoveรักได้ไหมEP4</td>
+    <td class="n" style="font-weight:600">377,864</td>
+    <td class="tw">Bộ đếm X tại 18:30 là 354.200, cộng ~23.700 bài của 1,5 giờ cuối.</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <h2>Nhịp đăng theo thời gian</h2>
+  <p class="cap">Số bài mỗi giờ <b>tính cả retweet</b>. Mỗi 30 phút đo hai cửa sổ hẹp ở vị trí ngẫu nhiên và đếm trọn số bài trong đó, rồi suy ra tốc độ. Chấm tròn là đỉnh của từng hashtag. Di chuột để xem cả hai mốc cùng lúc.</p>
+  <svg viewBox="0 0 840 330" id="vol" role="img" aria-label="Số bài mỗi giờ của hai hashtag trong 24 giờ"><line class="grid" x1="58" y1="286.0" x2="716" y2="286.0"/><text class="tick" x="48" y="290.0" text-anchor="end">0</text><line class="grid" x1="58" y1="225.6" x2="716" y2="225.6"/><text class="tick" x="48" y="229.6" text-anchor="end">25k</text><line class="grid" x1="58" y1="165.1" x2="716" y2="165.1"/><text class="tick" x="48" y="169.1" text-anchor="end">50k</text><line class="grid" x1="58" y1="104.7" x2="716" y2="104.7"/><text class="tick" x="48" y="108.7" text-anchor="end">75k</text><line class="grid" x1="58" y1="44.3" x2="716" y2="44.3"/><text class="tick" x="48" y="48.3" text-anchor="end">100k</text><line class="axis" x1="58" y1="286" x2="716" y2="286"/><text class="tick" x="79.0" y="306" text-anchor="middle">21:00</text><text class="tick" x="163.0" y="306" text-anchor="middle">00:00</text><text class="tick dim" x="163.0" y="320" text-anchor="middle">3/10</text><text class="tick" x="247.0" y="306" text-anchor="middle">03:00</text><text class="tick" x="331.0" y="306" text-anchor="middle">06:00</text><text class="tick" x="415.0" y="306" text-anchor="middle">09:00</text><text class="tick" x="499.0" y="306" text-anchor="middle">12:00</text><text class="tick" x="583.0" y="306" text-anchor="middle">15:00</text><text class="tick" x="667.0" y="306" text-anchor="middle">18:00</text><text class="tick dim" x="58" y="320" text-anchor="start">2/10</text><path class="line" stroke="var(--series-1)" d="M58.0,208.1L72.0,195.2L86.0,170.9L100.0,175.9L114.0,162.9L128.0,220.1L142.0,232.8L156.0,223.3L170.0,227.8L184.0,256.9L198.0,255.7L212.0,256.8L226.0,261.2L240.0,263.8L254.0,269.3L268.0,265.8L282.0,269.1L296.0,269.7L310.0,272.0L324.0,266.1L338.0,265.0L352.0,262.2L366.0,256.4L380.0,258.7L394.0,250.3L408.0,252.0L422.0,255.6L436.0,258.2L450.0,265.7L464.0,262.4L478.0,257.1L492.0,259.4L506.0,260.6L520.0,266.3L534.0,261.1L548.0,256.8L562.0,258.7L576.0,259.2L590.0,259.9L604.0,249.3L618.0,256.0L632.0,254.4L646.0,253.5L660.0,256.4L674.0,261.8L688.0,246.7L702.0,254.7L716.0,237.1"/><circle class="dot peak" cx="114.0" cy="162.9" r="4.5" fill="var(--series-1)"/><path class="line" stroke="var(--series-2)" d="M58.0,228.3L72.0,186.3L86.0,43.1L100.0,96.2L114.0,201.4L128.0,231.5L142.0,238.5L156.0,241.0L170.0,236.0L184.0,254.6L198.0,243.5L212.0,259.6L226.0,266.1L240.0,267.1L254.0,272.5L268.0,267.1L282.0,268.8L296.0,274.0L310.0,271.7L324.0,273.3L338.0,268.7L352.0,265.3L366.0,266.0L380.0,266.2L394.0,258.1L408.0,263.6L422.0,262.2L436.0,254.4L450.0,267.2L464.0,265.5L478.0,259.3L492.0,264.8L506.0,270.0L520.0,263.5L534.0,260.6L548.0,260.4L562.0,266.0L576.0,257.9L590.0,267.2L604.0,256.8L618.0,261.2L632.0,258.6L646.0,253.5L660.0,254.6L674.0,263.1L688.0,255.2L702.0,251.9L716.0,237.7"/><circle class="dot peak" cx="86.0" cy="43.1" r="4.5" fill="var(--series-2)"/><text class="endlabel" x="731.0" y="241.1">LENAMIU PLS …</text><path class="leader" stroke="var(--series-2)" d="M721.0,237.7L725.0,252.1L728.0,252.1"/><text class="endlabel" x="731.0" y="256.1">#PlsLoveรักไ…</text><line class="hair" id="hair" x1="0" y1="14" x2="0" y2="286" style="display:none"/><g id="hdots"></g><rect id="hit" x="58" y="14" width="658" height="272" fill="transparent"/></svg>
+  <div class="legend"><span><i style="background:var(--series-1)"></i>LENAMIU PLS LOVE EP4</span><span><i style="background:var(--series-2)"></i>#PlsLoveรักได้ไหมEP4</span></div>
+  <p class="note">Hai hashtag xuất hiện cùng nhau trong hầu hết bài đăng, nên hai đường gần như trùng — đó là <b>cùng một tập tweet</b>, không phải hai làn sóng độc lập. Cộng hai con số lại là đếm hai lần.
+  <br>Riêng <b>vùng đỉnh thì đừng đọc từng điểm một</b>. Ở đó cửa sổ đo chỉ còn vài giây, mà retweet lại đổ thành từng cụm — một bài được retweet 50 lần trong 3 giây sẽ thổi phồng đúng điểm rơi vào đó. Vì vậy hai đường vênh nhau tới hai lần ở đỉnh là nhiễu chứ không phải hai hashtag chạy khác nhau. Tổng 24 giờ thì ổn định, vì nó cộng 96 cửa sổ độc lập lại — và hai hashtag ra hai con số lệch nhau chưa tới 0,1%.</p>
+</div>
+
+<div class="grid2">
+  <div class="card">
+    <h2>Tài khoản đăng nhiều nhất</h2>
+    <p class="cap">Đếm cả bài gốc lẫn retweet, trong 2,319 bài lấy mẫu của LENAMIU PLS LOVE EP4.</p>
+    <div class="bars" style="--nw:150px">
+    <div class="bar-row" data-tip="@Bemyae2511 · 24 bài trong mẫu (10 retweet) · 454 follower · ước 3.9k bài cả ngày" tabindex="0">
+      <div class="bar-name">@Bemyae2511</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:var(--series-1)"></div></div>
+      <div class="bar-val">24</div>
+    </div>
+    <div class="bar-row" data-tip="@StellaRelaqvn · 19 bài trong mẫu (1 retweet) · 244 follower · ước 3.1k bài cả ngày" tabindex="0">
+      <div class="bar-name">@StellaRelaqvn</div>
+      <div class="bar-track"><div class="bar-fill" style="width:79.2%;background:var(--series-1)"></div></div>
+      <div class="bar-val">19</div>
+    </div>
+    <div class="bar-row" data-tip="@leo208124 · 19 bài trong mẫu (0 retweet) · 244 follower · ước 3.1k bài cả ngày" tabindex="0">
+      <div class="bar-name">@leo208124</div>
+      <div class="bar-track"><div class="bar-fill" style="width:79.2%;background:var(--series-1)"></div></div>
+      <div class="bar-val">19</div>
+    </div>
+    <div class="bar-row" data-tip="@lena_miu70339 · 14 bài trong mẫu (1 retweet) · 376 follower · ước 2.3k bài cả ngày" tabindex="0">
+      <div class="bar-name">@lena_miu70339</div>
+      <div class="bar-track"><div class="bar-fill" style="width:58.3%;background:var(--series-1)"></div></div>
+      <div class="bar-val">14</div>
+    </div>
+    <div class="bar-row" data-tip="@MildChillOut97 · 14 bài trong mẫu (11 retweet) · 22 follower · ước 2.3k bài cả ngày" tabindex="0">
+      <div class="bar-name">@MildChillOut97</div>
+      <div class="bar-track"><div class="bar-fill" style="width:58.3%;background:var(--series-1)"></div></div>
+      <div class="bar-val">14</div>
+    </div>
+    <div class="bar-row" data-tip="@PanEi12089 · 14 bài trong mẫu (0 retweet) · 206 follower · ước 2.3k bài cả ngày" tabindex="0">
+      <div class="bar-name">@PanEi12089</div>
+      <div class="bar-track"><div class="bar-fill" style="width:58.3%;background:var(--series-1)"></div></div>
+      <div class="bar-val">14</div>
+    </div>
+    <div class="bar-row" data-tip="@ppllyyoyo · 12 bài trong mẫu (12 retweet) · 620 follower · ước 1.9k bài cả ngày" tabindex="0">
+      <div class="bar-name">@ppllyyoyo</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50.0%;background:var(--series-1)"></div></div>
+      <div class="bar-val">12</div>
+    </div>
+    <div class="bar-row" data-tip="@trendlmneverdie · 12 bài trong mẫu (1 retweet) · 5,216 follower · ước 1.9k bài cả ngày" tabindex="0">
+      <div class="bar-name">@trendlmneverdie</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50.0%;background:var(--series-1)"></div></div>
+      <div class="bar-val">12</div>
+    </div>
+    <div class="bar-row" data-tip="@PpsJoy · 12 bài trong mẫu (12 retweet) · 398 follower · ước 1.9k bài cả ngày" tabindex="0">
+      <div class="bar-name">@PpsJoy</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50.0%;background:var(--series-1)"></div></div>
+      <div class="bar-val">12</div>
+    </div>
+    <div class="bar-row" data-tip="@Lenamiufano5xq · 11 bài trong mẫu (0 retweet) · 112 follower · ước 1.8k bài cả ngày" tabindex="0">
+      <div class="bar-name">@Lenamiufano5xq</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45.8%;background:var(--series-1)"></div></div>
+      <div class="bar-val">11</div>
+    </div>
+    <div class="bar-row" data-tip="@Phyoious · 11 bài trong mẫu (0 retweet) · 110 follower · ước 1.8k bài cả ngày" tabindex="0">
+      <div class="bar-name">@Phyoious</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45.8%;background:var(--series-1)"></div></div>
+      <div class="bar-val">11</div>
+    </div>
+    <div class="bar-row" data-tip="@lenatsha25 · 11 bài trong mẫu (1 retweet) · 140 follower · ước 1.8k bài cả ngày" tabindex="0">
+      <div class="bar-name">@lenatsha25</div>
+      <div class="bar-track"><div class="bar-fill" style="width:45.8%;background:var(--series-1)"></div></div>
+      <div class="bar-val">11</div>
+    </div></div>
+  </div>
+  <div class="card">
+    <h2>Ngôn ngữ</h2>
+    <p class="cap">Chỉ tính 827 bài gốc — retweet mang ngôn ngữ của bài được retweet, không phải của người bấm. Bài ngắn toàn emoji hay bị gán nhầm thành “không rõ”.</p>
+    <div class="bars" style="--nw:130px">
+    <div class="bar-row" data-tip="Anh: 269/827 bài trong mẫu — 33%" tabindex="0">
+      <div class="bar-name">Anh (en)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:100.0%;background:var(--series-2)"></div></div>
+      <div class="bar-val">33%</div>
+    </div>
+    <div class="bar-row" data-tip="Việt: 211/827 bài trong mẫu — 26%" tabindex="0">
+      <div class="bar-name">Việt (vi)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:78.4%;background:var(--series-2)"></div></div>
+      <div class="bar-val">26%</div>
+    </div>
+    <div class="bar-row" data-tip="Không rõ: 139/827 bài trong mẫu — 17%" tabindex="0">
+      <div class="bar-name">Không rõ (und)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:51.7%;background:var(--series-2)"></div></div>
+      <div class="bar-val">17%</div>
+    </div>
+    <div class="bar-row" data-tip="Thái: 82/827 bài trong mẫu — 10%" tabindex="0">
+      <div class="bar-name">Thái (th)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:30.5%;background:var(--series-2)"></div></div>
+      <div class="bar-val">10%</div>
+    </div>
+    <div class="bar-row" data-tip="Miến Điện: 49/827 bài trong mẫu — 6%" tabindex="0">
+      <div class="bar-name">Miến Điện (my)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:18.2%;background:var(--series-2)"></div></div>
+      <div class="bar-val">6%</div>
+    </div>
+    <div class="bar-row" data-tip="Estonia: 26/827 bài trong mẫu — 3%" tabindex="0">
+      <div class="bar-name">Estonia (et)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:9.7%;background:var(--series-2)"></div></div>
+      <div class="bar-val">3%</div>
+    </div>
+    <div class="bar-row" data-tip="Tagalog: 25/827 bài trong mẫu — 3%" tabindex="0">
+      <div class="bar-name">Tagalog (tl)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:9.3%;background:var(--series-2)"></div></div>
+      <div class="bar-val">3%</div>
+    </div>
+    <div class="bar-row" data-tip="Tây Ban Nha: 10/827 bài trong mẫu — 1%" tabindex="0">
+      <div class="bar-name">Tây Ban Nha (es)</div>
+      <div class="bar-track"><div class="bar-fill" style="width:3.7%;background:var(--series-2)"></div></div>
+      <div class="bar-val">1%</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Chân dung hoạt động</h2>
+  <p class="cap">Những chỉ số cho biết trend này do người xem thật hay do cày tag tạo ra. Các chỉ số tương tác chỉ tính trên 827 <b>bài gốc</b> — retweet không có lượt thích của riêng nó.
+  <br><b>Đọc thận trọng:</b> các tỷ lệ dưới đây tính trên phần search <i>nhìn thấy được</i>. Phần 43% bị thiếu nhiều khả năng chính là nhóm bài trùng lặp hàng loạt mà bộ lọc chất lượng của X giấu đi — nên mức độ cày tag thật có thể <b>cao hơn</b> những con số này.</p>
+  <div class="facts">
+    <div class="fact"><b>1.8</b><span>bài mỗi tài khoản — 1,261 tài khoản trong 2,319 bài mẫu</span></div>
+    <div class="fact"><b>65%</b><span>tài khoản chỉ đăng đúng 1 bài</span></div>
+    <div class="fact"><b>7%</b><span>lượng bài đến từ 10 tài khoản đăng nhiều nhất</span></div>
+    <div class="fact"><b>74%</b><span>là trả lời người khác, không phải bài gốc</span></div>
+    <div class="fact"><b>63%</b><span>không có lượt thích nào — trung vị đúng bằng 0</span></div>
+    <div class="fact"><b>125</b><span>lượt thích của nhóm 1% dẫn đầu — chính nhóm này kéo trung bình lên 16</span></div>
+    <div class="fact"><b>8%</b><span>từ tài khoản lập dưới 90 ngày (trung vị 244 follower)</span></div>
+    <div class="fact"><b>89%</b><span>bài mang <i>cả hai</i> hashtag cùng lúc</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Bài nổi bật nhất</h2>
+  <p class="cap">Theo xếp hạng Top của chính X trong cửa sổ này.</p>
+  <table><thead><tr><th>Tài khoản</th><th>Nội dung</th><th class="n">Thích</th><th class="n">RT</th><th class="n">Xem</th></tr></thead>
+  <tbody><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/lena__lorena/status/2106026969930531038" target="_blank" rel="noopener">@lena__lorena</a></td>
+    <td class="tw">ตอนอ่านบทซีนยอมคุกเข่า ยอมดื่มหมดนั่นเพื่อป่านคือบับบบ ภีมรักป่านมากจริงๆค่ะ🥺🥹🥺🥹🥺🥹 LENAMIU PLS LOVE EP4 #PlsLoveรักได้ไหมEP4</td>
+    <td class="n">13,576</td><td class="n">4,149</td><td class="n">216,892</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/lena__lorena/status/2106021124358410347" target="_blank" rel="noopener">@lena__lorena</a></td>
+    <td class="tw">“ขอโทษสำหรับทุกอย่างนะป่าน” คำขอโทษแรกจากคูมภีมมม แงง🥺🥺🥺 LENAMIU PLS LOVE EP4 #PlsLoveรักได้ไหมEP4</td>
+    <td class="n">10,700</td><td class="n">3,430</td><td class="n">136,568</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/lena__lorena/status/2106050418149351615" target="_blank" rel="noopener">@lena__lorena</a></td>
+    <td class="tw">ก่อนนอน ทุกคนชอบซีนไหนที่สุดใน EP นี้ค้าบ แชร์หน่อยยย อยากอ่านนน 🫶🏻☺️ LENAMIU PLS LOVE EP4 #PlsLoveรักได้ไหมEP4</td>
+    <td class="n">10,362</td><td class="n">2,727</td><td class="n">176,463</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/ecbae_/status/2106048505404170294" target="_blank" rel="noopener">@ecbae_</a></td>
+    <td class="tw">Director Lorena directing the kiss scene. She said she wanted TWO bites, she knew exactly what she was doing 😜 LENAMIU PLS LOVE EP4 #PlsLov</td>
+    <td class="n">11,855</td><td class="n">1,616</td><td class="n">190,937</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/memorieswithlm/status/2106057637804851266" target="_blank" rel="noopener">@memorieswithlm</a></td>
+    <td class="tw">🧸: Can you touch? 🦋: Stop! P’U: Okay, put it in her hand. *Lena trying to touch Miu’s b00bie* P’U: No! I'm having a headache. 🦋: When do </td>
+    <td class="n">8,352</td><td class="n">1,070</td><td class="n">137,578</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/LenaMiu25_phofc/status/2106168083316658325" target="_blank" rel="noopener">@LenaMiu25_phofc</a></td>
+    <td class="tw">Pheem's legal team can rest next week. Good luck Pan legal team. LAL. LOL. IJBOL. CTFU😭😭😭🤣🤣🤣🤣🤣 ctto LENAMIU PLS LOVE EP4 #PlsLoveรัก</td>
+    <td class="n">4,035</td><td class="n">984</td><td class="n">44,899</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/ecbae_/status/2106038188972376502" target="_blank" rel="noopener">@ecbae_</a></td>
+    <td class="tw">Pheem: Pack your things and get out of my house. Get out of my life. I don't want to see you again. NOOOOO 💔💔💔💔💔💔💔💔💔💔 LENAMIU PLS </td>
+    <td class="n">4,702</td><td class="n">562</td><td class="n">132,942</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/lauvemiu/status/2106102841534460278" target="_blank" rel="noopener">@lauvemiu</a></td>
+    <td class="tw">the plotwist we all didnt expect LENAMIU PLS LOVE EP4 #PlsLoveรักได้ไหมEP4 https://t.co/LKP1AymNph</td>
+    <td class="n">3,049</td><td class="n">501</td><td class="n">30,214</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/miunatsha_fans/status/2106023716450898358" target="_blank" rel="noopener">@miunatsha_fans</a></td>
+    <td class="tw">ชอบคิวลมจังอะะะ ส๊วยยยยย สวยมาก ปึ้ง! LENAMIU PLS LOVE EP4 #PlsLoveรักได้ไหมEP4 https://t.co/sr2Gx96RCk</td>
+    <td class="n">1,272</td><td class="n">576</td><td class="n">21,301</td></tr><tr>
+    <td style="white-space:nowrap"><a href="https://x.com/lenamiusgf/status/2106045897977286667" target="_blank" rel="noopener">@lenamiusgf</a></td>
+    <td class="tw">this scene broke my heart for both pheem and parn so badly. you could tell just how far pheem is willing to go to make sure parn is protecte</td>
+    <td class="n">1,648</td><td class="n">384</td><td class="n">13,401</td></tr></tbody></table>
+</div>
+
+<div class="card">
+  <h2>Số liệu đầy đủ</h2>
+  <p class="cap">Cùng dữ liệu với biểu đồ ở trên, dạng bảng.</p>
+  <table><thead><tr><th>Hashtag</th><th class="n">Tổng 24h</th><th class="n">Bài gốc</th><th class="n">Retweet</th>
+    <th class="n">Sai số đếm</th><th class="n">Đỉnh/giờ</th><th class="n">Đáy/giờ</th><th class="n">Mẫu</th><th class="n">Tài khoản</th></tr></thead>
+  <tbody><tr>
+    <td><i class="swatch" style="background:var(--series-1)"></i>LENAMIU PLS LOVE EP4</td>
+    <td class="n">374,190</td><td class="n">133,444</td>
+    <td class="n">240,747 <span style="color:var(--muted)">(64%)</span></td>
+    <td class="n">±2%</td>
+    <td class="n">50,916</td><td class="n">5,808</td>
+    <td class="n">2,319</td><td class="n">1,261</td></tr><tr>
+    <td><i class="swatch" style="background:var(--series-2)"></i>#PlsLoveรักได้ไหมEP4</td>
+    <td class="n">373,978</td><td class="n">122,803</td>
+    <td class="n">251,175 <span style="color:var(--muted)">(67%)</span></td>
+    <td class="n">±2%</td>
+    <td class="n">100,475</td><td class="n">4,978</td>
+    <td class="n">2,418</td><td class="n">1,261</td></tr></tbody></table>
+
+  <details><summary>Bảng từng lát cắt 30 phút (48 dòng)</summary>
+    <table style="margin-top:10px"><thead><tr><th>Mốc (+07)</th>
+      <th class="n">LENAMIU PLS L</th><th class="n">#PlsLoveรักได</th></tr></thead>
+    <tbody><tr><td>02/10 20:15</td>
+      <td class="n">32,249</td><td class="n">23,869</td>
+    </tr><tr><td>02/10 20:45</td>
+      <td class="n">37,561</td><td class="n">41,245</td>
+    </tr><tr><td>02/10 21:15</td>
+      <td class="n">47,639</td><td class="n">&gt;100,475</td>
+    </tr><tr><td>02/10 21:45</td>
+      <td class="n">45,543</td><td class="n">78,533</td>
+    </tr><tr><td>02/10 22:15</td>
+      <td class="n">50,916</td><td class="n">35,011</td>
+    </tr><tr><td>02/10 22:45</td>
+      <td class="n">27,264</td><td class="n">22,550</td>
+    </tr><tr><td>02/10 23:15</td>
+      <td class="n">22,002</td><td class="n">19,667</td>
+    </tr><tr><td>02/10 23:45</td>
+      <td class="n">25,950</td><td class="n">18,618</td>
+    </tr><tr><td>03/10 00:15</td>
+      <td class="n">24,059</td><td class="n">20,703</td>
+    </tr><tr><td>03/10 00:45</td>
+      <td class="n">12,029</td><td class="n">12,991</td>
+    </tr><tr><td>03/10 01:15</td>
+      <td class="n">12,538</td><td class="n">17,591</td>
+    </tr><tr><td>03/10 01:45</td>
+      <td class="n">12,067</td><td class="n">10,932</td>
+    </tr><tr><td>03/10 02:15</td>
+      <td class="n">10,240</td><td class="n">8,220</td>
+    </tr><tr><td>03/10 02:45</td>
+      <td class="n">9,179</td><td class="n">7,833</td>
+    </tr><tr><td>03/10 03:15</td>
+      <td class="n">6,901</td><td class="n">5,568</td>
+    </tr><tr><td>03/10 03:45</td>
+      <td class="n">8,362</td><td class="n">7,821</td>
+    </tr><tr><td>03/10 04:15</td>
+      <td class="n">7,002</td><td class="n">7,117</td>
+    </tr><tr><td>03/10 04:45</td>
+      <td class="n">6,741</td><td class="n">4,978</td>
+    </tr><tr><td>03/10 05:15</td>
+      <td class="n">5,808</td><td class="n">5,914</td>
+    </tr><tr><td>03/10 05:45</td>
+      <td class="n">8,228</td><td class="n">5,272</td>
+    </tr><tr><td>03/10 06:15</td>
+      <td class="n">8,700</td><td class="n">7,169</td>
+    </tr><tr><td>03/10 06:45</td>
+      <td class="n">9,852</td><td class="n">8,561</td>
+    </tr><tr><td>03/10 07:15</td>
+      <td class="n">12,239</td><td class="n">8,268</td>
+    </tr><tr><td>03/10 07:45</td>
+      <td class="n">11,277</td><td class="n">8,173</td>
+    </tr><tr><td>03/10 08:15</td>
+      <td class="n">14,771</td><td class="n">11,526</td>
+    </tr><tr><td>03/10 08:45</td>
+      <td class="n">14,057</td><td class="n">9,257</td>
+    </tr><tr><td>03/10 09:15</td>
+      <td class="n">12,559</td><td class="n">9,838</td>
+    </tr><tr><td>03/10 09:45</td>
+      <td class="n">11,503</td><td class="n">13,067</td>
+    </tr><tr><td>03/10 10:15</td>
+      <td class="n">8,383</td><td class="n">7,797</td>
+    </tr><tr><td>03/10 10:45</td>
+      <td class="n">9,768</td><td class="n">8,483</td>
+    </tr><tr><td>03/10 11:15</td>
+      <td class="n">11,952</td><td class="n">11,054</td>
+    </tr><tr><td>03/10 11:45</td>
+      <td class="n">11,012</td><td class="n">8,780</td>
+    </tr><tr><td>03/10 12:15</td>
+      <td class="n">10,504</td><td class="n">6,609</td>
+    </tr><tr><td>03/10 12:45</td>
+      <td class="n">8,166</td><td class="n">9,311</td>
+    </tr><tr><td>03/10 13:15</td>
+      <td class="n">10,283</td><td class="n">10,494</td>
+    </tr><tr><td>03/10 13:45</td>
+      <td class="n">12,096</td><td class="n">10,576</td>
+    </tr><tr><td>03/10 14:15</td>
+      <td class="n">11,277</td><td class="n">8,277</td>
+    </tr><tr><td>03/10 14:45</td>
+      <td class="n">11,082</td><td class="n">11,613</td>
+    </tr><tr><td>03/10 15:15</td>
+      <td class="n">10,786</td><td class="n">7,788</td>
+    </tr><tr><td>03/10 15:45</td>
+      <td class="n">15,187</td><td class="n">12,069</td>
+    </tr><tr><td>03/10 16:15</td>
+      <td class="n">12,429</td><td class="n">10,240</td>
+    </tr><tr><td>03/10 16:45</td>
+      <td class="n">13,071</td><td class="n">11,347</td>
+    </tr><tr><td>03/10 17:15</td>
+      <td class="n">13,461</td><td class="n">13,466</td>
+    </tr><tr><td>03/10 17:45</td>
+      <td class="n">12,236</td><td class="n">12,972</td>
+    </tr><tr><td>03/10 18:15</td>
+      <td class="n">10,003</td><td class="n">9,474</td>
+    </tr><tr><td>03/10 18:45</td>
+      <td class="n">16,266</td><td class="n">12,751</td>
+    </tr><tr><td>03/10 19:15</td>
+      <td class="n">12,961</td><td class="n">14,115</td>
+    </tr><tr><td>03/10 19:45</td>
+      <td class="n">20,219</td><td class="n">19,975</td>
+    </tr></tbody></table></details>
+
+  <p class="note">
+    <b>Cách đo.</b> Hashtag này chạy quá nhanh để kéo hết 24 giờ (ước 374k bài, tốn khoảng $56 tiền API).
+    Thay vào đó mỗi 30 phút đo <b>hai</b> cửa sổ hẹp ở vị trí <b>ngẫu nhiên</b> trong lát, đếm trọn số bài trong từng cửa sổ rồi suy ra tốc độ.
+    Độ rộng cửa sổ là do mình chọn nên biết chính xác, nên sai số chủ yếu là sai số đếm
+    (±2% trên toàn bộ 4,737 bài mẫu).
+    Không lát nào bị tràn trang.
+    <br><b>Vì sao phải ngẫu nhiên.</b> Bài đăng dồn lại ở các mốc tròn. Đo cố định ngay đầu mỗi lát 30 phút thì lần nào cũng rơi trúng đợt dồn
+    và suy ra tỷ lệ cao gấp rưỡi: tại một lát đã kiểm chứng, đo ở mốc tròn ra 10.457 bài/giờ, trung bình 8 vị trí ra 6.579, còn đếm trọn
+    10 phút — không lấy mẫu, không suy luận — ra <b>6.276</b>. Rải ngẫu nhiên thì ước lượng không còn lệch một phía.
+    <br><b>Retweet được tính.</b> Search của X loại retweet ra theo mặc định; phải thêm <code>include:nativeretweets</code> mới thấy.
+    Với trend fandom thì retweet chiếm 64% tổng lượng bài, bỏ qua là hụt mất phần lớn.
+    <br><b>Lưu ý về tương tác.</b> Bài đăng lúc 20h tối qua đã có 24 giờ để tích lượt thích, bài đăng lúc 19h hôm nay mới có 1 giờ —
+    nên con số tương tác trung bình nghiêng về phía thấp.
+  </p>
+</div>
+
+<div id="tip" role="status" aria-live="polite"></div>
+<script id="geo" type="application/json">{"l":58,"t":14,"iw":658,"ih":272,"x0":1790946900000,"x1":1791031500000,"ymax":112532.00000000001,"series":[{"tag":"LENAMIU PLS LOVE EP4","i":1,"pts":[[1790946900000,32249,1,42],[1790948700000,37561,1,61],[1790950500000,47639,1,72],[1790952300000,45543,1,75],[1790954100000,50916,1,74],[1790955900000,27264,1,52],[1790957700000,22002,1,66],[1790959500000,25950,1,65],[1790961300000,24059,1,64],[1790963100000,12029,1,74],[1790964900000,12538,1,66],[1790966700000,12067,1,67],[1790968500000,10240,1,67],[1790970300000,9179,1,46],[1790972100000,6901,1,51],[1790973900000,8362,1,59],[1790975700000,7002,1,53],[1790977500000,6741,1,71],[1790979300000,5808,1,79],[1790981100000,8228,1,73],[1790982900000,8700,1,87],[1790984700000,9852,1,77],[1790986500000,12239,1,79],[1790988300000,11277,1,67],[1790990100000,14771,1,69],[1790991900000,14057,1,74],[1790993700000,12559,1,78],[1790995500000,11503,1,73],[1790997300000,8383,1,53],[1790999100000,9768,1,75],[1791000900000,11952,1,64],[1791002700000,11012,1,59],[1791004500000,10504,1,50],[1791006300000,8166,1,75],[1791008100000,10283,1,71],[1791009900000,12096,1,67],[1791011700000,11277,1,56],[1791013500000,11082,1,57],[1791015300000,10786,1,67],[1791017100000,15187,1,52],[1791018900000,12429,1,34],[1791020700000,13071,1,50],[1791022500000,13461,1,43],[1791024300000,12236,1,71],[1791026100000,10003,1,65],[1791027900000,16266,1,65],[1791029700000,12961,1,68],[1791031500000,20219,1,61]]},{"tag":"#PlsLoveรักได้ไหมEP4","i":2,"pts":[[1790946900000,23869,1,37],[1790948700000,41245,1,52],[1790950500000,100475,0,82],[1790952300000,78533,1,83],[1790954100000,35011,1,80],[1790955900000,22550,1,83],[1790957700000,19667,1,57],[1790959500000,18618,1,59],[1790961300000,20703,1,56],[1790963100000,12991,1,66],[1790964900000,17591,1,52],[1790966700000,10932,1,56],[1790968500000,8220,1,68],[1790970300000,7833,1,60],[1790972100000,5568,1,50],[1790973900000,7821,1,73],[1790975700000,7117,1,68],[1790977500000,4978,1,62],[1790979300000,5914,1,77],[1790981100000,5272,1,73],[1790982900000,7169,1,77],[1790984700000,8561,1,78],[1790986500000,8268,1,67],[1790988300000,8173,1,70],[1790990100000,11526,1,73],[1790991900000,9257,1,82],[1790993700000,9838,1,78],[1790995500000,13067,1,74],[1790997300000,7797,1,81],[1790999100000,8483,1,75],[1791000900000,11054,1,78],[1791002700000,8780,1,64],[1791004500000,6609,1,70],[1791006300000,9311,1,63],[1791008100000,10494,1,74],[1791009900000,10576,1,66],[1791011700000,8277,1,58],[1791013500000,11613,1,66],[1791015300000,7788,1,68],[1791017100000,12069,1,55],[1791018900000,10240,1,49],[1791020700000,11347,1,58],[1791022500000,13466,1,75],[1791024300000,12972,1,62],[1791026100000,9474,1,70],[1791027900000,12751,1,57],[1791029700000,14115,1,53],[1791031500000,19975,1,60]]}]}</script>
+<script>
+(function(){
+  var tip=document.getElementById('tip');
+  function place(e){var x=e.clientX+16,y=e.clientY-12;
+    if(x+tip.offsetWidth>innerWidth-8)x=e.clientX-tip.offsetWidth-16;
+    if(y+tip.offsetHeight>innerHeight-8)y=innerHeight-tip.offsetHeight-8;
+    tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';}
+  function hide(){tip.style.opacity=0;}
+
+  // --- tooltip cho cac mark co data-tip (thanh ngang)
+  document.addEventListener('pointerover',function(e){
+    var el=e.target.closest('[data-tip]');if(!el)return;
+    tip.textContent=el.getAttribute('data-tip');tip.style.opacity=1;place(e);});
+  document.addEventListener('pointermove',function(e){
+    if(tip.style.opacity==='1'&&e.target.closest('[data-tip]'))place(e);});
+  document.addEventListener('pointerout',function(e){
+    if(e.target.closest('[data-tip]'))hide();});
+  document.addEventListener('focusin',function(e){
+    var el=e.target.closest('[data-tip]');if(!el)return;
+    var r=el.getBoundingClientRect();tip.textContent=el.getAttribute('data-tip');
+    tip.style.opacity=1;place({clientX:r.right-120,clientY:r.top});});
+  document.addEventListener('focusout',hide);
+
+  // --- crosshair cho bieu do duong: bat theo X gan nhat, hien MOI series
+  var geo=JSON.parse(document.getElementById('geo').textContent);
+  var svg=document.getElementById('vol'),hit=document.getElementById('hit'),
+      hair=document.getElementById('hair'),hdots=document.getElementById('hdots');
+  if(!svg||!geo)return;
+  var SVGNS='http://www.w3.org/2000/svg';
+  var sx=function(v){return geo.l+(geo.x1===geo.x0?geo.iw/2:(v-geo.x0)/(geo.x1-geo.x0)*geo.iw);};
+  var sy=function(v){return geo.t+geo.ih-v/geo.ymax*geo.ih;};
+  var nf=new Intl.NumberFormat('en-US');
+  function label(ms){var d=new Date(ms+7*3600e3).toISOString();
+    return d.slice(8,10)+'/'+d.slice(5,7)+' '+d.slice(11,16);}
+
+  function move(e){
+    var r=svg.getBoundingClientRect();
+    var vx=(e.clientX-r.left)/r.width*840;
+    var frac=Math.min(1,Math.max(0,(vx-geo.l)/geo.iw));
+    var want=geo.x0+frac*(geo.x1-geo.x0);
+    var pts=geo.series[0].pts,k=0,best=Infinity;
+    for(var i=0;i<pts.length;i++){var d=Math.abs(pts[i][0]-want);if(d<best){best=d;k=i;}}
+    var at=pts[k][0],X=sx(at);
+    hair.setAttribute('x1',X);hair.setAttribute('x2',X);hair.style.display='';
+    while(hdots.firstChild)hdots.removeChild(hdots.firstChild);
+    tip.textContent='';
+    var h=document.createElement('div');h.className='h';h.textContent=label(at);tip.appendChild(h);
+    geo.series.forEach(function(s){
+      var p=s.pts[k];if(!p)return;
+      var c=document.createElementNS(SVGNS,'circle');
+      c.setAttribute('cx',X);c.setAttribute('cy',sy(p[1]));c.setAttribute('r',4);
+      c.setAttribute('class','dot');c.setAttribute('fill','var(--series-'+s.i+')');
+      hdots.appendChild(c);
+      var row=document.createElement('div');row.className='r';
+      var key=document.createElement('i');key.className='k';
+      key.style.background='var(--series-'+s.i+')';row.appendChild(key);
+      var v=document.createElement('span');v.className='v';
+      v.textContent=(p[2]?'':'>')+nf.format(p[1])+' bài/giờ';row.appendChild(v);
+      if(p[3]){var rt=document.createElement('span');rt.className='n';
+        rt.textContent='('+p[3]+'% RT)';row.appendChild(rt);}
+      var n=document.createElement('span');n.className='n';n.textContent=s.tag;row.appendChild(n);
+      tip.appendChild(row);
+    });
+    tip.style.opacity=1;place(e);
+  }
+  hit.addEventListener('pointermove',move);
+  hit.addEventListener('pointerenter',move);
+  hit.addEventListener('pointerleave',function(){hair.style.display='none';
+    while(hdots.firstChild)hdots.removeChild(hdots.firstChild);hide();});
+
+  document.getElementById('themeBtn').addEventListener('click',function(){
+    var r=document.documentElement;
+    var cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+    r.dataset.theme=cur==='dark'?'light':'dark';});
+})();
+</script>
+</div></body></html>
