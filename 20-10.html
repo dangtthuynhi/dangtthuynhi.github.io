@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chúc mừng 20/10 ♡</title>
+<meta name="description" content="Có ba phong bì ở đây... nhưng chỉ được mở một thôi đó.">
+<meta name="theme-color" content="#ffe8ef">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Có ba phong bì dành cho cục cưng ♡">
+<meta property="og:description" content="Chỉ được mở một thôi đó. Bấm vô coi thử đi nha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg1: #fff6f2; --bg2: #ffe9ef; --bg3: #fbeef8;
+    --paper: #fffdf8; --ink: #43343a; --muted: #8b7682;
+    --rose: #e0637a; --rose-deep: #b8405a; --rose-soft: #f7c9d3;
+    --line: #efdce0;
+    --env-back: #f3e3d4; --env-face: #fdf5ec; --env-flap: #eeafb9;
+    --env-edge: rgba(176, 116, 128, .22);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100svh; padding: 3rem 1.25rem 4rem;
+    display: flex; flex-direction: column; align-items: center;
+    background: linear-gradient(165deg, var(--bg1) 0%, var(--bg2) 45%, var(--bg3) 100%);
+    background-attachment: fixed;
+    color: var(--ink); overflow-x: hidden;
+    font-family: Quicksand, "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+    font-size: 1.0625rem; line-height: 1.75; font-weight: 500;
+  }
+
+  /* ---------- cánh hoa bay nền ---------- */
+  .petals { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+  .petal {
+    position: absolute; top: -8vh; width: 12px; height: 12px;
+    background: var(--rose-soft); opacity: .55;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.35) inset;
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: .6; }
+    90%  { opacity: .4; }
+    100% { transform: translateY(112vh) translateX(var(--drift, 40px)) rotate(420deg); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 1; width: 100%; max-width: 36rem; margin: auto 0; }
+  .scene { animation: riseIn .7s cubic-bezier(.2,.7,.3,1) both; }
+  .scene[hidden] { display: none; }
+  @keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+  .scene.leaving { animation: sink .45s ease forwards; }
+  @keyframes sink { to { opacity: 0; transform: translateY(-18px); } }
+
+  /* ---------- màn 1: chọn phong bì ---------- */
+  .eyebrow {
+    text-align: center; font-family: "Dancing Script", cursive; font-weight: 700;
+    font-size: 2.6rem; line-height: 1; color: var(--rose); margin: 0 0 .35rem;
+    letter-spacing: .04em;
+  }
+  h1 {
+    text-align: center; font-size: 1.35rem; font-weight: 700; margin: 0 0 1rem;
+    letter-spacing: .01em;
+  }
+  .lead { text-align: center; color: var(--muted); margin: 0 auto 2.5rem; max-width: 24rem; }
+
+  .envelopes {
+    display: flex; justify-content: center; align-items: flex-end;
+    gap: clamp(.6rem, 4vw, 1.5rem); margin-bottom: 2.25rem; flex-wrap: nowrap;
+  }
+  .env-wrap { display: flex; flex-direction: column; align-items: center; gap: .6rem; }
+  .envelope {
+    position: relative; width: clamp(84px, 26vw, 132px); aspect-ratio: 3 / 2;
+    border: 0; padding: 0; background: none; cursor: default;
+    perspective: 700px; transform-origin: center bottom;
+    transition: transform .35s cubic-bezier(.2,.8,.3,1), filter .35s ease, opacity .35s ease;
+  }
+  .envelope > span { position: absolute; display: block; }
+  .env-back { inset: 0; background: var(--env-back); border-radius: 9px;
+              box-shadow: 0 12px 24px -12px rgba(150, 80, 95, .55); }
+  .env-letter {
+    left: 9%; right: 9%; top: 8%; height: 88%; background: var(--paper);
+    border-radius: 5px; z-index: 2; transform: translateY(0);
+    box-shadow: 0 2px 8px -4px rgba(120,60,75,.35);
+    transition: transform .75s cubic-bezier(.3,1.3,.5,1);
+  }
+  .env-face {
+    inset: 0; background: var(--env-face); border-radius: 9px; z-index: 3;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    box-shadow: 0 0 0 1px var(--env-edge) inset;
+  }
+  .env-flap {
+    top: 0; left: 0; right: 0; height: 55%; background: var(--env-flap);
+    clip-path: polygon(0 0, 100% 0, 50% 100%); z-index: 4;
+    border-radius: 9px 9px 0 0; transform-origin: top center;
+    transition: transform .7s cubic-bezier(.5,-0.2,.4,1);
+  }
+  .env-seal {
+    left: 50%; top: 55%; width: 25px; height: 25px; margin: -12px 0 0 -12px;
+    background: var(--rose); color: #fff; border-radius: 50%; z-index: 5;
+    font-size: .76rem; line-height: 25px; text-align: center;
+    box-shadow: 0 3px 8px -2px rgba(190,70,95,.6);
+    transition: transform .35s ease, opacity .35s ease;
+  }
+  .env-num {
+    font-size: .95rem; font-weight: 700; color: var(--muted);
+    transition: color .3s ease;
+  }
+  .env-wrap .env-num { position: static; }
+
+  .envelope.is-lit { transform: translateY(-14px) scale(1.07); }
+  .envelope.is-lit .env-back { box-shadow: 0 16px 30px -12px rgba(220, 110, 140, .75); }
+  .env-wrap.is-chosen .env-num { color: var(--rose-deep); }
+  .envelope.is-chosen { transform: translateY(-10px) scale(1.05); }
+  .envelope.is-chosen .env-back {
+    box-shadow: 0 0 0 3px rgba(226,105,127,.35), 0 18px 34px -14px rgba(200, 90, 120, .8);
+  }
+  .env-wrap.is-dim { opacity: .38; filter: saturate(.55); }
+  .env-wrap.is-dim .envelope { transform: scale(.94); }
+
+  .envelope.is-opening .env-flap { transform: rotateX(-172deg); }
+  .envelope.is-opening .env-seal { transform: scale(0) rotate(-40deg); opacity: 0; }
+  .envelope.is-opening .env-letter { transform: translateY(-58%); }
+
+  .hint {
+    text-align: center; color: var(--muted); font-size: .95rem;
+    min-height: 2.6em; margin: 0 0 1.5rem; transition: opacity .3s ease;
+  }
+  .hint strong { color: var(--rose-deep); font-weight: 700; }
+
+  .actions { text-align: center; }
+  .btn {
+    font-family: inherit; font-size: 1rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+    border: 0; border-radius: 999px; padding: .95rem 2.1rem; cursor: pointer;
+    box-shadow: 0 10px 22px -10px rgba(190, 70, 100, .9);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+  }
+  .btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 26px -10px rgba(190, 70, 100, .95); }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .5; cursor: default; box-shadow: none; }
+  .btn:focus-visible { outline: 3px solid rgba(226,105,127,.45); outline-offset: 3px; }
+
+  /* ---------- màn 2: lá thư ---------- */
+  .letter {
+    background: var(--paper); border-radius: 16px; padding: 2rem 1.6rem 1.75rem;
+    box-shadow: 0 24px 50px -24px rgba(140, 70, 90, .55), 0 2px 0 rgba(255,255,255,.7) inset;
+    border: 1px solid var(--line); transform: rotate(-.5deg);
+  }
+  .letter-top {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding-bottom: .9rem; margin-bottom: 1.4rem; border-bottom: 1px dashed var(--line);
+  }
+  .letter-date {
+    font-family: "Dancing Script", cursive; font-weight: 700;
+    font-size: 1.6rem; color: var(--rose); line-height: 1;
+  }
+  .letter-tag { font-size: .8rem; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  .letter-greet { font-weight: 700; margin: 0 0 1rem; font-size: 1.05rem; }
+  .letter-body p { margin: 0 0 1.05rem; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .letter-ps {
+    margin: 1.6rem 0 1.4rem; padding: 1rem 1.1rem;
+    background: linear-gradient(135deg, #fff6ef, #ffeef2);
+    border: 1px dashed var(--rose-soft); border-radius: 12px;
+    font-size: .97rem; line-height: 1.65;
+  }
+  .letter-ps b { color: var(--rose-deep); }
+  .letter-sign {
+    text-align: right; margin: 0; font-family: "Dancing Script", cursive;
+    font-weight: 700; font-size: 1.7rem; color: var(--rose-deep); line-height: 1.2;
+  }
+
+  /* ---------- khối nhập mail nhận quà ---------- */
+  .gift {
+    margin-top: 1.75rem; padding: 1.5rem 1.4rem;
+    background: linear-gradient(140deg, #fff8f1, #fff0f4);
+    border: 1px dashed var(--rose-soft); border-radius: 16px; text-align: center;
+    animation: fadeUp .6s ease .5s both;
+  }
+  .gift[hidden] { display: none; }
+  .gift-title { margin: 0 0 .35rem; font-weight: 700; font-size: 1.05rem; }
+  .gift-sub { margin: 0 0 1.1rem; color: var(--muted); font-size: .95rem; }
+  .gift-form { display: flex; flex-direction: column; gap: .7rem; align-items: stretch; }
+  .gift-form input {
+    font-family: inherit; font-size: 1rem; font-weight: 500; color: var(--ink);
+    padding: .85rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px;
+    background: #fff; text-align: center; transition: border-color .2s ease, box-shadow .2s ease;
+    min-width: 0;
+  }
+  .gift-form input::placeholder { color: #c3b2b9; }
+  .gift-form input:focus {
+    outline: none; border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(226,105,127,.15);
+  }
+  .gift.is-wrong .gift-form input { border-color: var(--rose-deep); animation: shake .4s ease; }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
+  }
+  .gift-form textarea {
+    font-family: inherit; font-size: .97rem; font-weight: 500; color: var(--ink);
+    padding: .8rem 1.05rem; border: 1.5px solid var(--line); border-radius: 16px;
+    background: #fff; resize: vertical; min-height: 3.4rem; line-height: 1.6;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .gift-form textarea::placeholder { color: #c3b2b9; }
+  .gift-form textarea:focus {
+    outline: none; border-color: var(--rose);
+    box-shadow: 0 0 0 4px rgba(226,105,127,.15);
+  }
+  .gift-q {
+    margin: 0 0 1.1rem; font-size: 1.05rem; font-weight: 700;
+    color: var(--rose-deep); line-height: 1.6;
+  }
+  .gift-confirm { margin: 0 0 1.25rem; font-size: 1.02rem; line-height: 1.7; }
+  .gift-confirm b { color: var(--rose-deep); word-break: break-all; }
+  .gift-confirm-actions { display: flex; flex-direction: column; align-items: center; gap: .85rem; }
+  .gift-confirm-actions .btn { width: 100%; }
+
+  .gift-msg { margin: .9rem 0 0; font-size: .95rem; min-height: 1.4em; color: var(--rose-deep); }
+  .gift-msg.is-ok { color: #2f8f6a; font-weight: 600; }
+  .gift-done { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.7; }
+  .gift-done span { display: block; font-weight: 500; color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+
+  .after { text-align: center; margin-top: 2rem; }
+  .link-btn {
+    font-family: inherit; font-size: .95rem; font-weight: 600; color: var(--muted);
+    background: none; border: 0; border-bottom: 1px dashed var(--muted);
+    padding: .2rem 0; cursor: pointer; transition: color .2s ease, border-color .2s ease;
+  }
+  .link-btn:hover { color: var(--rose-deep); border-color: var(--rose-deep); }
+  .tease { color: var(--rose-deep); font-size: .95rem; margin: .9rem 0 0; animation: fadeUp .5s ease both; }
+  .tease[hidden] { display: none; }
+
+  /* ---------- tim bay khi mở ---------- */
+  .burst { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .spark {
+    position: absolute; font-size: 1.15rem; color: var(--rose);
+    animation: floatUp 1.5s ease-out forwards;
+  }
+  @keyframes floatUp {
+    0%   { transform: translate(0, 0) scale(.5); opacity: 0; }
+    15%  { opacity: 1; }
+    100% { transform: translate(var(--dx, 0), -160px) scale(1.15) rotate(var(--rot, 20deg)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .petals { display: none; }
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .08s !important; }
+  }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="position:relative;z-index:9;max-width:30rem;margin:auto;text-align:center;
+              background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:1.75rem">
+    <p style="font-family:'Dancing Script',cursive;font-size:2.2rem;color:var(--rose);margin:0 0 .5rem">20 · 10</p>
+    <p style="margin:0 0 .75rem;font-weight:700">Chúc mừng ngày của cục cưng ♡</p>
+    <p style="margin:0;color:var(--muted)">Trang này cần bật JavaScript mới mở phong bì được.
+      Cậu thử mở bằng trình duyệt khác nha — mà thôi, quan trọng là:
+      Nhi có chuẩn bị một thứ nhỏ nhỏ cho cục cưng rồi đó ☕</p>
+  </div>
+</noscript>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<main>
+
+  <!-- ============ MÀN 1 ============ -->
+  <section class="scene" id="scenePick">
+    <p class="eyebrow">20 · 10</p>
+    <h1>Chúc mừng ngày của cục cưng ♡</h1>
+    <p class="lead">Nhi có chuẩn bị ba phong bì cho cục cưng.<br>Nhưng mà... chỉ được mở một thôi đó.</p>
+
+    <div class="envelopes" id="envelopes">
+      <div class="env-wrap">
+        <div class="envelope" data-i="0" aria-hidden="true">
+          <span class="env-back"></span><span class="env-letter"></span>
+          <span class="env-face"></span><span class="env-flap"></span><span class="env-seal">♡</span>
+        </div>
+        <span class="env-num">1</span>
+      </div>
+      <div class="env-wrap">
+        <div class="envelope" data-i="1" aria-hidden="true">
+          <span class="env-back"></span><span class="env-letter"></span>
+          <span class="env-face"></span><span class="env-flap"></span><span class="env-seal">♡</span>
+        </div>
+        <span class="env-num">2</span>
+      </div>
+      <div class="env-wrap">
+        <div class="envelope" data-i="2" aria-hidden="true">
+          <span class="env-back"></span><span class="env-letter"></span>
+          <span class="env-face"></span><span class="env-flap"></span><span class="env-seal">♡</span>
+        </div>
+        <span class="env-num">3</span>
+      </div>
+    </div>
+
+    <p class="hint" id="hint" role="status" aria-live="polite">Cục cưng khỏi chọn đâu, để Nhi quay giùm cho.</p>
+
+    <div class="actions">
+      <button class="btn" id="spinBtn">Để Nhi quay cho ✨</button>
+    </div>
+  </section>
+
+  <!-- ============ MÀN 2 ============ -->
+  <section class="scene" id="sceneLetter" hidden>
+    <article class="letter">
+      <div class="letter-top">
+        <span class="letter-date">20 · 10</span>
+        <span class="letter-tag" id="letterTag"></span>
+      </div>
+      <p class="letter-greet" id="letterGreet"></p>
+      <div class="letter-body" id="letterBody"></div>
+      <div class="letter-ps" id="letterPs"></div>
+      <p class="letter-sign" id="letterSign"></p>
+    </article>
+
+    <section class="gift" id="gift" hidden>
+
+      <div id="giftStep1">
+        <p class="gift-title" id="giftTitle"></p>
+        <p class="gift-sub" id="giftSub"></p>
+        <p class="gift-q" id="giftQuestion"></p>
+        <form class="gift-form" id="answerForm" novalidate>
+          <input type="text" id="answerInput" autocomplete="off" spellcheck="false"
+                 autocapitalize="off" aria-label="Câu trả lời">
+          <button class="btn" type="submit" id="answerBtn"></button>
+        </form>
+        <p class="gift-msg" id="answerMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="giftStep2" hidden>
+        <p class="gift-title" id="emailTitle"></p>
+        <p class="gift-sub" id="emailSub"></p>
+        <form class="gift-form" id="emailForm" novalidate>
+          <input type="email" id="emailInput" inputmode="email" autocomplete="email"
+                 spellcheck="false" aria-label="Email của cục cưng">
+          <button class="btn" type="submit" id="emailBtn"></button>
+        </form>
+        <p class="gift-msg" id="emailMsg" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="giftStep3" hidden>
+        <p class="gift-confirm" id="confirmText"></p>
+        <div class="gift-confirm-actions">
+          <button class="btn" type="button" id="confirmYes"></button>
+          <button class="link-btn" type="button" id="confirmNo"></button>
+        </div>
+        <p class="gift-msg" id="confirmMsg" role="status" aria-live="polite"></p>
+      </div>
+
+    </section>
+
+    <div class="after">
+      <button class="link-btn" id="curiousBtn">Còn hai phong bì kia thì sao?</button>
+      <p class="tease" id="tease" hidden></p>
+    </div>
+  </section>
+
+</main>
+
+<script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+/* ============================================================
+   CHỈNH Ở ĐÂY — mọi thứ cần sửa đều nằm trong CONFIG bên dưới
+   ============================================================ */
+const CONFIG = {
+
+  // Gọi crush là gì
+  crushName: 'cục cưng',
+
+  // Ký tên cuối thư
+  senderName: 'Nhi',
+
+  // Ba lá thư. Quay trúng cái nào thì hiện cái đó.
+  // Mỗi phần tử là một mảng các đoạn văn.
+  letters: [
+    [
+      'Nhi viết đi viết lại lá thư này mấy lần rồi, lần nào cũng sợ viết chưa đủ dịu dàng với cục cưng.',
+      'Nhi biết cục cưng hay nghĩ nhiều lắm. Một chuyện nhỏ xíu thôi mà lật qua lật lại tới khuya, rồi lại quay sang tự trách bản thân đủ điều.',
+      'Hôm nay thì thôi, đừng nghĩ nữa nha. Hôm nay là ngày của cục cưng mà.',
+      'Chúc cục cưng 20/10 thật vui. Và nếu tối nay cái đầu lại ồn lên nữa, thì nhớ là có Nhi ở đây nè.'
+    ],
+    [
+      'Nhi không hứa được mấy chuyện to tát đâu.',
+      'Nhưng có một chuyện Nhi hứa được: lúc nào trong đầu cục cưng ồn quá thì cứ nhắn cho Nhi. Không cần mở lời hay ho gì hết, nhắn một chữ cũng được.',
+      'Nhi không giỏi khuyên nhủ, nhưng Nhi ngồi nghe được. Lâu cỡ nào cũng được.',
+      'Chúc cục cưng 20/10 thật bình yên. Và nhớ là cục cưng không cần phải tự xoay xở một mình đâu.'
+    ],
+    [
+      'Có mấy chuyện nhỏ xíu mà Nhi cứ nhớ hoài. Ví dụ như cục cưng thích ăn gì. Nhi có cố nhớ đâu, tự nhiên mấy thứ đó cứ ở lại trong đầu Nhi vậy đó.',
+      'Chắc tại mắt với tim Nhi lỡ hướng về cục cưng nhiều quá rồi.',
+      'Nhi biết cục cưng hay nghĩ xa, sợ mình làm phiền đến người khác. Nhưng riêng với Nhi thì cục cưng không bao giờ là phiền hết, nửa lần cũng không!',
+      'Chúc cục cưng 20/10 thật nhiều niềm vui nha. Mong là mọi chuyện phía trước sẽ luôn diễn ra đúng như cục cưng mong, chứ không bao giờ theo hướng cục cưng lo nữa.'
+    ]
+  ],
+
+  // Dòng cuối thư, dẫn xuống ô nhập mail bên dưới (chung cho cả 3 phong bì)
+  ps: 'Mà nè... Nhi có chuẩn bị thêm một thứ nhỏ nhỏ cho cục cưng nữa. <b>Kéo xuống chút xíu</b> ☕',
+
+  // Câu trêu khi crush hỏi về hai phong bì còn lại
+  tease: 'Bí mật 🤫 Để dành cho lần sau nha.',
+
+  // ---------- PHẦN QUÀ ----------
+  // Cục cưng trả lời đúng câu hỏi bí mật -> nhập mail -> voucher tự bay qua mail.
+  gift: {
+    enabled: true,
+
+    // ===== Bước 1: câu hỏi bí mật =====
+    title: 'À khoan — còn một thứ nữa ☕',
+    sub: 'Mà trước khi đưa, Nhi hỏi cục cưng một câu đã nha.',
+    question: 'Cục cưng hay gọi Nhi là gì? 👀',
+    placeholder: 'trả lời nhỏ xíu thôi...',
+    btn: 'Đúng rồi đó ♡',
+    hint: 'Gợi ý: hai chữ, chữ đầu là "cục" đó 🥺',
+
+    // Hai đáp án được chấp nhận, đã băm sẵn nên KHÔNG đọc ngược ra được.
+    // Trang không phân biệt hoa thường, dấu tiếng Việt, khoảng trắng hay dấu câu.
+    // Muốn đổi đáp án: mở Console gõ  hashAnswer('đáp án mới')  rồi thay vào đây.
+    // ĐỪNG ghi đáp án ra đây dưới dạng chữ thường — ghi ra là hỏng hết ý nghĩa.
+    answerHashes: [
+      'e7fee5d1cce21bbb3c8d27e487ab0ac4d56e3a68c5b353645fae1d623ff51946',
+      '3ec8254c5981d05c2ac80b5373d28b687e91ecdc55b3a69328657c0aab12ee17'
+    ],
+
+    // ===== Bước 2: nhập mail =====
+    emailTitle: 'Đúng là cục cưng rồi ♡',
+    emailSub: 'Cho Nhi xin cái mail đi, Nhi gửi quà qua liền nè.',
+    emailPlaceholder: 'mail của cục cưng...',
+    emailBtn: 'Nhi gửi nha ✨',
+
+    // ===== Bước 3: hỏi lại cho chắc, tránh gõ nhầm =====
+    confirmPrefix: 'Nhi gửi quà tới',
+    confirmSuffix: 'đúng chưa nè?',
+    confirmYes: 'Đúng rồi đó ♡',
+    confirmNo: 'Để sửa lại xíu',
+
+    // ===== Xong =====
+    doneTitle: 'Gửi rồi đó ♡',
+    doneSub: 'Quà bay qua mail của cục cưng rồi đó. Nhớ coi cả mục Quảng cáo / Spam giùm Nhi nha ☕',
+
+    // Lấy 3 giá trị này trong tài khoản EmailJS (xem hướng dẫn kèm theo).
+    // Chưa điền thì trang vẫn chạy bình thường, chỉ là không gửi mail thật.
+    emailjs: {
+      publicKey: '',
+      serviceId: '',
+      templateId: ''
+    }
+  }
+};
+/* ===================== HẾT PHẦN CHỈNH ===================== */
+
+
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = (id) => document.getElementById(id);
+
+/* ---------- cánh hoa nền ---------- */
+(function petals() {
+  if (reduced) return;
+  const box = $('petals');
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('span');
+    p.className = 'petal';
+    p.style.left = (Math.random() * 100) + 'vw';
+    p.style.animationDuration = (11 + Math.random() * 11) + 's';
+    p.style.animationDelay = (-Math.random() * 20) + 's';
+    p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+    const s = 8 + Math.random() * 9;
+    p.style.width = s + 'px'; p.style.height = s + 'px';
+    p.style.opacity = (0.35 + Math.random() * 0.3).toFixed(2);
+    box.appendChild(p);
+  }
+})();
+
+/* ---------- quay chọn phong bì ---------- */
+const envs = [...document.querySelectorAll('.envelope')];
+const wraps = [...document.querySelectorAll('.env-wrap')];
+const hint = $('hint');
+const spinBtn = $('spinBtn');
+
+let chosen = null;
+let state = 'idle';
+
+const PICK_LINES = [
+  'Số {n} nè. Duyên rồi đó ✨',
+  'Phong bì số {n}! Cái này ông trời chọn chứ không phải Nhi đâu nha.',
+  'Số {n}. Nhi cũng hồi hộp y như cục cưng vậy đó.'
+];
+
+spinBtn.addEventListener('click', () => {
+  if (state === 'idle') spin();
+  else if (state === 'chosen') open();
+});
+
+function spin() {
+  state = 'spinning';
+  spinBtn.disabled = true;
+  hint.textContent = 'Đang quay...';
+
+  const target = Math.floor(Math.random() * 3);
+  const base = reduced ? 4 : 21;
+  const total = base + (((target - ((base - 1) % 3)) + 3) % 3);
+
+  let step = 0;
+  (function tick() {
+    envs.forEach(e => e.classList.remove('is-lit'));
+    envs[step % 3].classList.add('is-lit');
+    step++;
+
+    if (step >= total) {
+      setTimeout(() => finish(target), 420);
+      return;
+    }
+    const t = step / total;
+    setTimeout(tick, reduced ? 90 : 65 + Math.pow(t, 3) * 460);
+  })();
+}
+
+function finish(target) {
+  chosen = target;
+  state = 'chosen';
+
+  envs.forEach((e, i) => {
+    e.classList.remove('is-lit');
+    if (i === target) { e.classList.add('is-chosen'); wraps[i].classList.add('is-chosen'); }
+    else wraps[i].classList.add('is-dim');
+  });
+
+  const line = PICK_LINES[Math.floor(Math.random() * PICK_LINES.length)];
+  hint.innerHTML = line.replace('{n}', '<strong>' + (target + 1) + '</strong>');
+
+  spinBtn.disabled = false;
+  spinBtn.textContent = 'Mở phong bì 💌';
+}
+
+/* ---------- mở thư ---------- */
+function open() {
+  state = 'opening';
+  spinBtn.disabled = true;
+  envs[chosen].classList.add('is-opening');
+  hint.textContent = '';
+  sparkle();
+
+  setTimeout(showLetter, reduced ? 150 : 1150);
+}
+
+function showLetter() {
+  const pick = $('scenePick');
+  pick.classList.add('leaving');
+
+  const name = (CONFIG.crushName || 'cục cưng').trim();
+  $('letterTag').textContent = 'Phong bì số ' + (chosen + 1);
+  $('letterGreet').textContent = 'Gửi ' + name + ',';
+
+  const body = $('letterBody');
+  body.innerHTML = '';
+  CONFIG.letters[chosen].forEach((text, i) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    p.style.animationDelay = (0.15 + i * 0.16) + 's';
+    body.appendChild(p);
+  });
+
+  $('letterPs').innerHTML = CONFIG.ps;
+  $('letterSign').textContent = '— ' + CONFIG.senderName;
+  $('tease').textContent = CONFIG.tease;
+
+  setupGift();
+
+  setTimeout(() => {
+    pick.hidden = true;
+    $('sceneLetter').hidden = false;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  }, reduced ? 50 : 430);
+}
+
+/* ---------- câu hỏi bí mật -> nhập mail -> gửi quà ---------- */
+const GIFT = CONFIG.gift || { enabled: false };
+const SENT_KEY = 'gift2010_sent';
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+let tries = 0;
+let pendingEmail = '';
+
+const WRONG_LINES = [
+  'Chưa đúng nè 👀',
+  'Hmm... thử lại coi 🥺',
+  'Gần rồi mà chưa trúng đó.'
+];
+
+function store(key, val) {
+  try { return val === undefined ? localStorage.getItem(key) : localStorage.setItem(key, val); }
+  catch (e) { return null; }
+}
+
+// Bỏ dấu tiếng Việt, bỏ hoa thường, bỏ luôn khoảng trắng và dấu câu,
+// để đáp án gõ kiểu nào cũng khớp.
+function norm(str) {
+  return String(str || '')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '');
+}
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.prototype.map.call(new Uint8Array(buf),
+    (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// Đổi đáp án: mở Console gõ  hashAnswer('đáp án mới')  rồi thay vào answerHashes
+window.hashAnswer = async function (answer) {
+  const h = await sha256(norm(answer));
+  console.log('%c' + h, 'font-size:13px;font-weight:bold;color:#b8405a');
+  console.log('Dán chuỗi trên vào CONFIG.gift.answerHashes');
+  return h;
+};
+
+// Mở lại từ đầu nếu muốn thử lại: gõ resetGift() trong Console
+window.resetGift = function () {
+  try { localStorage.removeItem(SENT_KEY); } catch (e) {}
+  location.reload();
+};
+
+async function answerOk(ans) {
+  const list = (GIFT.answerHashes || [])
+    .map((h) => String(h).trim().toLowerCase()).filter(Boolean);
+  if (!list.length) return true;              // chưa đặt đáp án -> cho qua
+  return list.indexOf(await sha256(norm(ans))) >= 0;
+}
+
+async function sendGift(email) {
+  const cfg = GIFT.emailjs || {};
+  if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId) {
+    console.warn('[20/10] Chưa điền thông tin EmailJS nên chưa gửi mail thật.');
+    return 'demo';
+  }
+  if (typeof emailjs === 'undefined') throw new Error('SDK_CHUA_TAI');
+  emailjs.init({ publicKey: cfg.publicKey });
+  await emailjs.send(cfg.serviceId, cfg.templateId, {
+    to_email: email,
+    crush_name: CONFIG.crushName,
+    sender_name: CONFIG.senderName
+  });
+  return 'sent';
+}
+
+function setupGift() {
+  if (!GIFT.enabled) return;
+
+  // Cảnh báo cho CHỦ TRANG (cục cưng không thấy gì cả)
+  const ej = GIFT.emailjs || {};
+  if (!ej.publicKey || !ej.serviceId || !ej.templateId) {
+    console.warn('%c[20/10] CHƯA ĐIỀN EmailJS!', 'font-size:15px;font-weight:bold;color:#c00',
+      '\nNgười nhận sẽ thấy chữ "Gửi rồi đó" nhưng KHÔNG CÓ MAIL NÀO được gửi đi.' +
+      '\nNhớ điền CONFIG.gift.emailjs trước khi đưa link cho ai nha.');
+  }
+  if (!(GIFT.answerHashes || []).length) {
+    console.warn('[20/10] Chưa đặt đáp án (answerHashes rỗng) — ai trả lời gì cũng qua được cửa.');
+  }
+
+  $('gift').hidden = false;
+  $('giftTitle').textContent = GIFT.title;
+  $('giftSub').textContent = GIFT.sub;
+  $('giftQuestion').textContent = GIFT.question;
+  $('answerInput').placeholder = GIFT.placeholder || '';
+  $('answerBtn').textContent = GIFT.btn;
+  $('emailTitle').textContent = GIFT.emailTitle;
+  $('emailSub').textContent = GIFT.emailSub;
+  $('emailInput').placeholder = GIFT.emailPlaceholder || '';
+  $('emailBtn').textContent = GIFT.emailBtn;
+  $('confirmYes').textContent = GIFT.confirmYes;
+  $('confirmNo').textContent = GIFT.confirmNo;
+
+  if (store(SENT_KEY)) showGiftDone();
+}
+
+function showGiftDone() {
+  const box = $('gift');
+  box.classList.remove('is-wrong');
+  box.innerHTML = '<p class="gift-done">' + GIFT.doneTitle +
+                  '<span>' + GIFT.doneSub + '</span></p>';
+}
+
+if (GIFT.enabled) {
+
+  // --- Bước 1: câu hỏi bí mật ---
+  $('answerForm').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const box = $('gift'), msg = $('answerMsg'), btn = $('answerBtn'), input = $('answerInput');
+    const ans = input.value.trim();
+
+    box.classList.remove('is-wrong');
+    msg.textContent = '';
+    if (!ans) { box.classList.add('is-wrong'); return; }
+
+    btn.disabled = true; btn.textContent = 'Đợi xíu...';
+    let ok = false;
+    try { ok = await answerOk(ans); }
+    catch (e) { console.error('[20/10] Lỗi kiểm tra đáp án:', e); ok = true; }
+    btn.disabled = false; btn.textContent = GIFT.btn;
+
+    if (!ok) {
+      tries++;
+      box.classList.add('is-wrong');
+      msg.textContent = (tries >= 3 && GIFT.hint)
+        ? GIFT.hint
+        : WRONG_LINES[Math.min(tries - 1, WRONG_LINES.length - 1)];
+      input.select();
+      return;
+    }
+
+    sparkle(0.6);
+    $('giftStep1').hidden = true;
+    $('giftStep2').hidden = false;
+    $('emailInput').focus();
+  });
+
+  // --- Bước 2: nhập mail ---
+  $('emailForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const box = $('gift'), msg = $('emailMsg');
+    const email = String($('emailInput').value || '').trim().toLowerCase();
+
+    box.classList.remove('is-wrong');
+    if (!EMAIL_RE.test(email)) {
+      box.classList.add('is-wrong');
+      msg.textContent = 'Mail này nhìn hơi lạ... cục cưng coi lại giùm Nhi nha 🥺';
+      return;
+    }
+
+    msg.textContent = '';
+    pendingEmail = email;
+
+    const b = document.createElement('b');
+    b.textContent = email;
+    const ct = $('confirmText');
+    ct.textContent = '';
+    ct.append(GIFT.confirmPrefix + ' ', b, ' ' + GIFT.confirmSuffix);
+
+    $('giftStep2').hidden = true;
+    $('giftStep3').hidden = false;
+  });
+
+  // --- Quay lại sửa mail ---
+  $('confirmNo').addEventListener('click', () => {
+    $('giftStep3').hidden = true;
+    $('giftStep2').hidden = false;
+    $('emailInput').focus();
+  });
+
+  // --- Bước 3: chốt và gửi ---
+  $('confirmYes').addEventListener('click', async () => {
+    const btn = $('confirmYes'), msg = $('confirmMsg');
+    btn.disabled = true; btn.textContent = 'Đang gửi...';
+    msg.textContent = '';
+    try {
+      const result = await sendGift(pendingEmail);
+      if (result === 'sent') store(SENT_KEY, '1');   // chạy thử thì không khoá form
+      sparkle();
+      showGiftDone();
+      if (result === 'demo') {
+        console.info('[20/10] Chế độ thử: giao diện chạy đúng, nhưng CHƯA gửi mail thật.');
+      }
+    } catch (err) {
+      console.error('[20/10] Gửi lỗi:', err);
+      msg.textContent = 'Mạng hơi trục trặc. Cục cưng thử lại giúp Nhi một cái nha 🥲';
+      btn.disabled = false; btn.textContent = GIFT.confirmYes;
+    }
+  });
+}
+
+$('curiousBtn').addEventListener('click', (e) => {
+  $('tease').hidden = false;
+  e.currentTarget.disabled = true;
+  e.currentTarget.style.opacity = '.45';
+  sparkle(0.5);
+});
+
+/* ---------- tim bay ---------- */
+function sparkle(scale = 1) {
+  if (reduced) return;
+  const box = $('burst');
+  const glyphs = ['♡', '✿', '❀', '✦', '♡'];
+  const n = Math.round(22 * scale);
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    s.style.left = (38 + Math.random() * 24) + 'vw';
+    s.style.top = (46 + Math.random() * 18) + 'vh';
+    s.style.fontSize = (0.8 + Math.random() * 0.9) + 'rem';
+    s.style.setProperty('--dx', (Math.random() * 200 - 100) + 'px');
+    s.style.setProperty('--rot', (Math.random() * 90 - 45) + 'deg');
+    s.style.animationDelay = (Math.random() * 0.45) + 's';
+    s.style.opacity = (0.5 + Math.random() * 0.5).toFixed(2);
+    box.appendChild(s);
+    setTimeout(() => s.remove(), 2200);
+  }
+}
+</script>
+
+</body>
+</html>
