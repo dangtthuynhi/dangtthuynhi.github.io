@@ -69,7 +69,7 @@
   }
   .lead { text-align: center; color: var(--muted); margin: 0 auto 2.5rem; max-width: 24rem; }
   /* xuống dòng cho đều, khỏi để emoji rớt một mình trên điện thoại */
-  h1, .lead, .hint, .gift-title, .gift-sub, .gift-q, .gift-msg, .gift-done { text-wrap: balance; }
+  h1, .lead, .hint, .gift-title, .gift-sub { text-wrap: balance; }
 
   .envelopes {
     display: flex; justify-content: center; align-items: flex-end;
@@ -178,7 +178,7 @@
     font-weight: 700; font-size: 1.7rem; color: var(--rose-deep); line-height: 1.2;
   }
 
-  /* ---------- khối nhập mail nhận quà ---------- */
+  /* ---------- khối báo quà đã gửi ---------- */
   .gift {
     margin-top: 1.75rem; padding: 1.5rem 1.4rem;
     background: linear-gradient(140deg, #fff8f1, #fff0f4);
@@ -186,50 +186,10 @@
     animation: fadeUp .6s ease .5s both;
   }
   .gift[hidden] { display: none; }
-  .gift-title { margin: 0 0 .35rem; font-weight: 700; font-size: 1.05rem; }
-  .gift-sub { margin: 0 0 1.1rem; color: var(--muted); font-size: .95rem; }
-  .gift-form { display: flex; flex-direction: column; gap: .7rem; align-items: stretch; }
-  .gift-form input {
-    font-family: inherit; font-size: 1rem; font-weight: 500; color: var(--ink);
-    padding: .85rem 1.1rem; border: 1.5px solid var(--line); border-radius: 999px;
-    background: #fff; text-align: center; transition: border-color .2s ease, box-shadow .2s ease;
-    min-width: 0;
-  }
-  .gift-form input::placeholder { color: #c3b2b9; }
-  .gift-form input:focus {
-    outline: none; border-color: var(--rose);
-    box-shadow: 0 0 0 4px rgba(226,105,127,.15);
-  }
-  .gift.is-wrong .gift-form input { border-color: var(--rose-deep); animation: shake .4s ease; }
-  @keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20% { transform: translateX(-7px); } 40% { transform: translateX(6px); }
-    60% { transform: translateX(-4px); } 80% { transform: translateX(3px); }
-  }
-  .gift-form textarea {
-    font-family: inherit; font-size: .97rem; font-weight: 500; color: var(--ink);
-    padding: .8rem 1.05rem; border: 1.5px solid var(--line); border-radius: 16px;
-    background: #fff; resize: vertical; min-height: 3.4rem; line-height: 1.6;
-    transition: border-color .2s ease, box-shadow .2s ease;
-  }
-  .gift-form textarea::placeholder { color: #c3b2b9; }
-  .gift-form textarea:focus {
-    outline: none; border-color: var(--rose);
-    box-shadow: 0 0 0 4px rgba(226,105,127,.15);
-  }
-  .gift-q {
-    margin: 0 0 1.1rem; font-size: 1.05rem; font-weight: 700;
-    color: var(--rose-deep); line-height: 1.6;
-  }
-  .gift-confirm { margin: 0 0 1.25rem; font-size: 1.02rem; line-height: 1.7; }
-  .gift-confirm b { color: var(--rose-deep); word-break: break-all; }
-  .gift-confirm-actions { display: flex; flex-direction: column; align-items: center; gap: .85rem; }
-  .gift-confirm-actions .btn { width: 100%; }
-
-  .gift-msg { margin: .9rem 0 0; font-size: .95rem; min-height: 1.4em; color: var(--rose-deep); }
-  .gift-msg.is-ok { color: #2f8f6a; font-weight: 600; }
-  .gift-done { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.7; }
-  .gift-done span { display: block; font-weight: 500; color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+  .gift-title { margin: 0; font-weight: 700; font-size: 1.05rem; line-height: 1.6; }
+  .gift-sub { margin: .4rem 0 0; color: var(--muted); font-size: .95rem; }
+  .gift-sub:empty { display: none; }
+  .gift .btn { margin-top: 1.1rem; }
 
   .after { text-align: center; margin-top: 2rem; }
   .link-btn {
@@ -327,40 +287,10 @@
       <p class="letter-sign" id="letterSign"></p>
     </article>
 
-    <section class="gift" id="gift" hidden>
-
-      <div id="giftStep1">
-        <p class="gift-title" id="giftTitle"></p>
-        <p class="gift-sub" id="giftSub"></p>
-        <p class="gift-q" id="giftQuestion"></p>
-        <form class="gift-form" id="answerForm" novalidate>
-          <input type="text" id="answerInput" autocomplete="off" spellcheck="false"
-                 autocapitalize="off" aria-label="Câu trả lời">
-          <button class="btn" type="submit" id="answerBtn"></button>
-        </form>
-        <p class="gift-msg" id="answerMsg" role="status" aria-live="polite"></p>
-      </div>
-
-      <div id="giftStep2" hidden>
-        <p class="gift-title" id="emailTitle"></p>
-        <p class="gift-sub" id="emailSub"></p>
-        <form class="gift-form" id="emailForm" novalidate>
-          <input type="email" id="emailInput" inputmode="email" autocomplete="email"
-                 spellcheck="false" aria-label="Email của cục cưng">
-          <button class="btn" type="submit" id="emailBtn"></button>
-        </form>
-        <p class="gift-msg" id="emailMsg" role="status" aria-live="polite"></p>
-      </div>
-
-      <div id="giftStep3" hidden>
-        <p class="gift-confirm" id="confirmText"></p>
-        <div class="gift-confirm-actions">
-          <button class="btn" type="button" id="confirmYes"></button>
-          <button class="link-btn" type="button" id="confirmNo"></button>
-        </div>
-        <p class="gift-msg" id="confirmMsg" role="status" aria-live="polite"></p>
-      </div>
-
+    <section class="gift" id="gift" role="status" aria-live="polite" hidden>
+      <p class="gift-title" id="giftTitle"></p>
+      <p class="gift-sub" id="giftSub"></p>
+      <button class="btn" type="button" id="giftRetry" hidden></button>
     </section>
 
     <div class="after">
@@ -414,42 +344,18 @@ const CONFIG = {
   tease: 'Bí mật 🤫 Để dành cho lần sau nha.',
 
   // ---------- PHẦN QUÀ ----------
-  // Cục cưng trả lời đúng câu hỏi bí mật -> nhập mail -> voucher tự bay qua mail.
+  // Bấm mở phong bì là quà tự bay qua mail của cục cưng luôn, không hỏi gì hết.
+  // Mail người nhận điền ở ô "To Email" của template trên EmailJS, KHÔNG ghi ở đây:
+  // trang này công khai trên GitHub, ghi ra là ai cũng đọc được.
+  // Muốn chạy thử mà không gửi mail thật: thêm ?thu vào cuối link.
   gift: {
     enabled: true,
 
-    // ===== Bước 1: câu hỏi bí mật =====
-    title: 'À khoan — còn một thứ nữa ☕',
-    sub: 'Mà trước khi đưa, Nhi hỏi cục cưng một câu đã nha.',
-    question: 'Cục cưng hay gọi Nhi là gì? 👀',
-    placeholder: 'trả lời nhỏ xíu thôi...',
-    btn: 'Đúng rồi đó ♡',
-    hint: 'Gợi ý: hai chữ, chữ đầu là "cục" đó 🥺',
-
-    // Hai đáp án được chấp nhận, đã băm sẵn nên KHÔNG đọc ngược ra được.
-    // Trang không phân biệt hoa thường, dấu tiếng Việt, khoảng trắng hay dấu câu.
-    // Muốn đổi đáp án: mở Console gõ  hashAnswer('đáp án mới')  rồi thay vào đây.
-    // ĐỪNG ghi đáp án ra đây dưới dạng chữ thường — ghi ra là hỏng hết ý nghĩa.
-    answerHashes: [
-      'e7fee5d1cce21bbb3c8d27e487ab0ac4d56e3a68c5b353645fae1d623ff51946',
-      '3ec8254c5981d05c2ac80b5373d28b687e91ecdc55b3a69328657c0aab12ee17'
-    ],
-
-    // ===== Bước 2: nhập mail =====
-    emailTitle: 'Đúng là cục cưng rồi ♡',
-    emailSub: 'Cho Nhi xin cái mail đi, Nhi gửi quà qua liền nè.',
-    emailPlaceholder: 'mail của cục cưng...',
-    emailBtn: 'Nhi gửi nha ✨',
-
-    // ===== Bước 3: hỏi lại cho chắc, tránh gõ nhầm =====
-    confirmPrefix: 'Nhi gửi quà tới',
-    confirmSuffix: 'đúng chưa nè?',
-    confirmYes: 'Đúng rồi đó ♡',
-    confirmNo: 'Để sửa lại xíu',
-
-    // ===== Xong =====
-    doneTitle: 'Gửi rồi đó ♡',
-    doneSub: 'Quà bay qua mail của cục cưng rồi đó. Nhớ coi cả mục Quảng cáo / Spam giùm Nhi nha ☕',
+    sendingTitle: 'Nhi đang gửi quà qua mail cho cục cưng nè...',
+    doneTitle: 'Quà bay qua mail của cục cưng rồi đó ♡',
+    doneSub: 'Mở mail coi thử nha. Không thấy thì coi giùm Nhi cả mục Quảng cáo / Spam ☕',
+    failTitle: 'Mạng hơi trục trặc nên quà chưa bay đi được 🥲',
+    retryBtn: 'Gửi lại giùm Nhi nha',
 
     // Lấy 3 giá trị này trong tài khoản EmailJS (xem hướng dẫn kèm theo).
     // Chưa điền thì trang vẫn chạy bình thường, chỉ là không gửi mail thật.
@@ -552,6 +458,7 @@ function open() {
   envs[chosen].classList.add('is-opening');
   hint.textContent = '';
   sparkle();
+  startGift();
 
   setTimeout(showLetter, reduced ? 150 : 1150);
 }
@@ -586,200 +493,86 @@ function showLetter() {
   }, reduced ? 50 : 430);
 }
 
-/* ---------- câu hỏi bí mật -> nhập mail -> gửi quà ---------- */
+/* ---------- mở phong bì là gửi quà luôn ---------- */
 const GIFT = CONFIG.gift || { enabled: false };
 const SENT_KEY = 'gift2010_sent';
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-let tries = 0;
-let pendingEmail = '';
-
-const WRONG_LINES = [
-  'Chưa đúng nè 👀',
-  'Hmm... thử lại coi 🥺',
-  'Gần rồi mà chưa trúng đó.'
-];
+// Thêm ?thu vào cuối link để chạy thử: y như thật nhưng KHÔNG gửi mail
+const TEST = new URLSearchParams(location.search).has('thu');
+let giftJob = null;
 
 function store(key, val) {
   try { return val === undefined ? localStorage.getItem(key) : localStorage.setItem(key, val); }
   catch (e) { return null; }
 }
 
-// Bỏ dấu tiếng Việt, bỏ hoa thường, bỏ luôn khoảng trắng và dấu câu,
-// để đáp án gõ kiểu nào cũng khớp.
-function norm(str) {
-  return String(str || '')
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '');
-}
-
-async function sha256(str) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.prototype.map.call(new Uint8Array(buf),
-    (b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-// Đổi đáp án: mở Console gõ  hashAnswer('đáp án mới')  rồi thay vào answerHashes
-window.hashAnswer = async function (answer) {
-  const h = await sha256(norm(answer));
-  console.log('%c' + h, 'font-size:13px;font-weight:bold;color:#b8405a');
-  console.log('Dán chuỗi trên vào CONFIG.gift.answerHashes');
-  return h;
-};
-
-// Mở lại từ đầu nếu muốn thử lại: gõ resetGift() trong Console
+// Cho trình duyệt này gửi lại từ đầu: gõ resetGift() trong Console
 window.resetGift = function () {
   try { localStorage.removeItem(SENT_KEY); } catch (e) {}
   location.reload();
 };
 
-async function answerOk(ans) {
-  const list = (GIFT.answerHashes || [])
-    .map((h) => String(h).trim().toLowerCase()).filter(Boolean);
-  if (!list.length) return true;              // chưa đặt đáp án -> cho qua
-  return list.indexOf(await sha256(norm(ans))) >= 0;
+function emailjsReady() {
+  const cfg = GIFT.emailjs || {};
+  return !!(cfg.publicKey && cfg.serviceId && cfg.templateId);
 }
 
-async function sendGift(email) {
-  const cfg = GIFT.emailjs || {};
-  if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId) {
-    console.warn('[20/10] Chưa điền thông tin EmailJS nên chưa gửi mail thật.');
-    return 'demo';
-  }
+async function sendGift() {
+  if (TEST || !emailjsReady()) return 'demo';
   if (typeof emailjs === 'undefined') throw new Error('SDK_CHUA_TAI');
+  const cfg = GIFT.emailjs;
   emailjs.init({ publicKey: cfg.publicKey });
   await emailjs.send(cfg.serviceId, cfg.templateId, {
-    to_email: email,
     crush_name: CONFIG.crushName,
     sender_name: CONFIG.senderName
   });
   return 'sent';
 }
 
+// Gửi ngay lúc bấm mở, trong lúc phong bì còn đang mở ra.
+// Trình duyệt này gửi rồi thì thôi, không gửi lần hai.
+function startGift() {
+  if (!GIFT.enabled) return;
+  giftJob = store(SENT_KEY)
+    ? Promise.resolve('sent')
+    : sendGift().then((result) => {
+        if (result === 'sent') store(SENT_KEY, '1');
+        return result;
+      });
+  giftJob.catch(() => {});   // lỗi được báo ở watchGift()
+}
+
 function setupGift() {
   if (!GIFT.enabled) return;
 
-  // Cảnh báo cho CHỦ TRANG (cục cưng không thấy gì cả)
-  const ej = GIFT.emailjs || {};
-  if (!ej.publicKey || !ej.serviceId || !ej.templateId) {
+  // Nhắn cho CHỦ TRANG trong Console (cục cưng không thấy gì cả)
+  if (TEST) {
+    console.info('[20/10] Đang chạy thử (?thu): giao diện y như thật nhưng KHÔNG gửi mail.');
+  } else if (!emailjsReady()) {
     console.warn('%c[20/10] CHƯA ĐIỀN EmailJS!', 'font-size:15px;font-weight:bold;color:#c00',
-      '\nNgười nhận sẽ thấy chữ "Gửi rồi đó" nhưng KHÔNG CÓ MAIL NÀO được gửi đi.' +
-      '\nNhớ điền CONFIG.gift.emailjs trước khi đưa link cho ai nha.');
-  }
-  if (!(GIFT.answerHashes || []).length) {
-    console.warn('[20/10] Chưa đặt đáp án (answerHashes rỗng) — ai trả lời gì cũng qua được cửa.');
+      '\nNgười nhận sẽ thấy chữ "đã gửi" nhưng KHÔNG CÓ MAIL NÀO được gửi đi.');
   }
 
   $('gift').hidden = false;
-  $('giftTitle').textContent = GIFT.title;
-  $('giftSub').textContent = GIFT.sub;
-  $('giftQuestion').textContent = GIFT.question;
-  $('answerInput').placeholder = GIFT.placeholder || '';
-  $('answerBtn').textContent = GIFT.btn;
-  $('emailTitle').textContent = GIFT.emailTitle;
-  $('emailSub').textContent = GIFT.emailSub;
-  $('emailInput').placeholder = GIFT.emailPlaceholder || '';
-  $('emailBtn').textContent = GIFT.emailBtn;
-  $('confirmYes').textContent = GIFT.confirmYes;
-  $('confirmNo').textContent = GIFT.confirmNo;
-
-  if (store(SENT_KEY)) showGiftDone();
+  $('giftRetry').textContent = GIFT.retryBtn;
+  watchGift();
 }
 
-function showGiftDone() {
-  const box = $('gift');
-  box.classList.remove('is-wrong');
-  box.innerHTML = '<p class="gift-done">' + GIFT.doneTitle +
-                  '<span>' + GIFT.doneSub + '</span></p>';
+function watchGift() {
+  showGift('sending');
+  giftJob.then(
+    () => { showGift('done'); sparkle(0.5); },
+    (err) => { console.error('[20/10] Gửi lỗi:', err); showGift('fail'); }
+  );
+}
+
+function showGift(state) {
+  $('giftTitle').textContent = GIFT[state + 'Title'];
+  $('giftSub').textContent = state === 'done' ? GIFT.doneSub : '';
+  $('giftRetry').hidden = state !== 'fail';
 }
 
 if (GIFT.enabled) {
-
-  // --- Bước 1: câu hỏi bí mật ---
-  $('answerForm').addEventListener('submit', async (ev) => {
-    ev.preventDefault();
-    const box = $('gift'), msg = $('answerMsg'), btn = $('answerBtn'), input = $('answerInput');
-    const ans = input.value.trim();
-
-    box.classList.remove('is-wrong');
-    msg.textContent = '';
-    if (!ans) { box.classList.add('is-wrong'); return; }
-
-    btn.disabled = true; btn.textContent = 'Đợi xíu...';
-    let ok = false;
-    try { ok = await answerOk(ans); }
-    catch (e) { console.error('[20/10] Lỗi kiểm tra đáp án:', e); ok = true; }
-    btn.disabled = false; btn.textContent = GIFT.btn;
-
-    if (!ok) {
-      tries++;
-      box.classList.add('is-wrong');
-      msg.textContent = (tries >= 3 && GIFT.hint)
-        ? GIFT.hint
-        : WRONG_LINES[Math.min(tries - 1, WRONG_LINES.length - 1)];
-      input.select();
-      return;
-    }
-
-    sparkle(0.6);
-    $('giftStep1').hidden = true;
-    $('giftStep2').hidden = false;
-    $('emailInput').focus();
-  });
-
-  // --- Bước 2: nhập mail ---
-  $('emailForm').addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    const box = $('gift'), msg = $('emailMsg');
-    const email = String($('emailInput').value || '').trim().toLowerCase();
-
-    box.classList.remove('is-wrong');
-    if (!EMAIL_RE.test(email)) {
-      box.classList.add('is-wrong');
-      msg.textContent = 'Mail này nhìn hơi lạ... cục cưng coi lại giùm Nhi nha 🥺';
-      return;
-    }
-
-    msg.textContent = '';
-    pendingEmail = email;
-
-    const b = document.createElement('b');
-    b.textContent = email;
-    const ct = $('confirmText');
-    ct.textContent = '';
-    ct.append(GIFT.confirmPrefix + ' ', b, ' ' + GIFT.confirmSuffix);
-
-    $('giftStep2').hidden = true;
-    $('giftStep3').hidden = false;
-  });
-
-  // --- Quay lại sửa mail ---
-  $('confirmNo').addEventListener('click', () => {
-    $('giftStep3').hidden = true;
-    $('giftStep2').hidden = false;
-    $('emailInput').focus();
-  });
-
-  // --- Bước 3: chốt và gửi ---
-  $('confirmYes').addEventListener('click', async () => {
-    const btn = $('confirmYes'), msg = $('confirmMsg');
-    btn.disabled = true; btn.textContent = 'Đang gửi...';
-    msg.textContent = '';
-    try {
-      const result = await sendGift(pendingEmail);
-      if (result === 'sent') store(SENT_KEY, '1');   // chạy thử thì không khoá form
-      sparkle();
-      showGiftDone();
-      if (result === 'demo') {
-        console.info('[20/10] Chế độ thử: giao diện chạy đúng, nhưng CHƯA gửi mail thật.');
-      }
-    } catch (err) {
-      console.error('[20/10] Gửi lỗi:', err);
-      msg.textContent = 'Mạng hơi trục trặc. Cục cưng thử lại giúp Nhi một cái nha 🥲';
-      btn.disabled = false; btn.textContent = GIFT.confirmYes;
-    }
-  });
+  $('giftRetry').addEventListener('click', () => { startGift(); watchGift(); });
 }
 
 $('curiousBtn').addEventListener('click', (e) => {
