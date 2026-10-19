@@ -68,6 +68,8 @@
     letter-spacing: .01em;
   }
   .lead { text-align: center; color: var(--muted); margin: 0 auto 2.5rem; max-width: 24rem; }
+  /* xuống dòng cho đều, khỏi để emoji rớt một mình trên điện thoại */
+  h1, .lead, .hint, .gift-title, .gift-sub, .gift-q, .gift-msg, .gift-done { text-wrap: balance; }
 
   .envelopes {
     display: flex; justify-content: center; align-items: flex-end;
@@ -452,9 +454,9 @@ const CONFIG = {
     // Lấy 3 giá trị này trong tài khoản EmailJS (xem hướng dẫn kèm theo).
     // Chưa điền thì trang vẫn chạy bình thường, chỉ là không gửi mail thật.
     emailjs: {
-      publicKey: '',
-      serviceId: '',
-      templateId: ''
+      publicKey: 'JznX6_c0KUoK4U0cK',
+      serviceId: 'service_aao8hfe',
+      templateId: 'template_2qth9mr'
     }
   }
 };
