@@ -4,6 +4,8 @@ import re, glob, os, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
+# Trang mục lục truyện. index.html giờ là trang video LenaMiu, đừng ghi đè.
+TOC = "the-gravity-between-us.html"
 
 CSS = """
   :root {
@@ -134,11 +136,11 @@ def build():
         nav = []
         if idx > 0:
             nav.append('<a href="%s">← %s</a>' % (fname(parts[idx-1][0]), parts[idx-1][1]))
-        nav.append('<a href="index.html">Mục lục</a>')
+        nav.append('<a href="%s">Mục lục</a>' % TOC)
         if idx < len(parts) - 1:
             nav.append('<a href="%s">%s →</a>' % (fname(parts[idx+1][0]), parts[idx+1][1]))
         page = PAGE.format(fonts=FONTS, css=CSS, heading=heading, desc=desc, body=body, nav="\n  ".join(nav))
-        open(os.path.join(ROOT, fname(num)), "w", encoding="utf-8").write(page)
+        open(os.path.join(ROOT, fname(num)), "w", encoding="utf-8", newline="\n").write(page)
 
     items = "\n".join(
         '  <li><a href="%s">\n    <span class="num">%s</span>\n    <span class="desc">%s</span>\n  </a></li>'
@@ -182,7 +184,7 @@ def build():
 </body>
 </html>
 """ % (FONTS, CSS, items, parts[-1][1].lower())
-    open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8").write(index)
+    open(os.path.join(ROOT, TOC), "w", encoding="utf-8", newline="\n").write(index)
     print("Da build %d chuong." % len(parts))
 
 if __name__ == "__main__":
