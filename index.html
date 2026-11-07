@@ -270,7 +270,11 @@
   <p><a href="the-gravity-between-us/">The Gravity Between Us · bản dịch</a></p>
 </footer>
 
-<script src="videos.js"></script>
+<script>
+  // GitHub Pages cho trình duyệt giữ file 10 phút. Thêm ?v=giờ-hiện-tại để lần nào
+  // cũng lấy videos.js mới nhất — thêm video xong là người xem thấy ngay.
+  document.write('<script src="videos.js?v=' + Date.now() + '"><\/script>');
+</script>
 <script>
 (function () {
   'use strict';
