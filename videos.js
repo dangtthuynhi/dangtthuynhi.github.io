@@ -20,7 +20,7 @@ window.VIETSUB = {
 
   site: {
     title: 'LenaMiu Vietsub',
-    tagline: 'Vietsub bởi Kem Dâu Ngọt · xem trên YouTube hoặc Dailymotion',
+    tagline: 'Vietsub bởi dangtthuynhi · xem trên YouTube hoặc Dailymotion',
     footer: 'Vietsub phi lợi nhuận, làm vì thương LenaMiu. Video thuộc về chủ sở hữu gốc.',
 
     // Dailymotion chỉ cho phát ngay trên web khi có Player ID. Lấy bằng cách vào
@@ -43,6 +43,14 @@ window.VIETSUB = {
       youtube: 'https://youtu.be/NtTOD8Wi_NI',
       dailymotion: '',
       group: 'MARCHU',
+      date: '2026-11-07',
+      note: ''
+    },
+    {
+      title: 'Khoảnh khắc đặc biệt của tụi mình ở Biarritz',
+      youtube: '',
+      dailymotion: 'https://dai.ly/xbuiali',
+      group: 'Vlog',
       date: '2026-11-07',
       note: ''
     },
