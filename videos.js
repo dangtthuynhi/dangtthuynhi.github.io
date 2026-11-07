@@ -20,7 +20,7 @@ window.VIETSUB = {
 
   site: {
     title: 'LenaMiu Vietsub',
-    tagline: 'Vietsub bởi dangtthuynhi · xem trên YouTube hoặc Dailymotion',
+    tagline: 'Vietsub bởi dangtthuynhi & Kem Dâu Ngọt · xem trên YouTube hoặc Dailymotion',
     footer: 'Vietsub phi lợi nhuận, làm vì thương LenaMiu. Video thuộc về chủ sở hữu gốc.',
 
     // Dailymotion chỉ cho phát ngay trên web khi có Player ID. Lấy bằng cách vào
