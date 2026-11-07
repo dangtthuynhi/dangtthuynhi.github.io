@@ -10,6 +10,8 @@
 <meta property="og:description" content="Video LenaMiu có vietsub, xem trên YouTube hoặc Dailymotion.">
 <meta name="theme-color" content="#faf7f6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121014" media="(prefers-color-scheme: dark)">
+<!-- YouTube cần biết trang nào đang nhúng nó, thiếu là báo "Lỗi 153" -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
@@ -107,10 +109,12 @@
   }
   .src[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0, 0, 0, .14); }
   .src:disabled { opacity: .4; cursor: not-allowed; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
   .ghost {
+    display: inline-flex; align-items: center;
     font: inherit; font-size: .875rem; font-weight: 600; min-height: 36px; padding: 6px 16px;
     border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
-    color: var(--text); cursor: pointer;
+    color: var(--text); cursor: pointer; text-decoration: none;
   }
   .kicker {
     margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .06em;
@@ -190,6 +194,10 @@
   }
   .c-meta { display: block; margin-top: 2px; font-size: .8rem; color: var(--muted); }
   .empty { margin: 8px 0 0; color: var(--muted); }
+  .local-note {
+    margin: 0 0 16px; padding: 10px 14px; border-radius: 10px;
+    background: var(--surface-2); color: var(--text); font-size: .875rem;
+  }
 
   .foot {
     margin-top: 56px; padding-top: 16px; padding-bottom: 32px;
@@ -225,7 +233,10 @@
           <button type="button" class="src" data-src="youtube" aria-pressed="false">YouTube</button>
           <button type="button" class="src" data-src="dailymotion" aria-pressed="false">Dailymotion</button>
         </div>
-        <button type="button" class="ghost" id="shareBtn">Chia sẻ</button>
+        <div class="actions">
+          <a class="ghost" id="openLink" href="#" target="_blank" rel="noopener"></a>
+          <button type="button" class="ghost" id="shareBtn">Chia sẻ</button>
+        </div>
       </div>
       <p class="kicker" id="watchKicker"></p>
       <h1 id="watchTitle"></h1>
@@ -344,6 +355,14 @@
   $('tagline').textContent = SITE.tagline;
   $('footText').textContent = SITE.footer;
 
+  // Mở thẳng file trong máy thì trình duyệt không gửi Referer → YouTube báo lỗi 153.
+  // Chỉ chủ trang mới mở kiểu này, nên nhắc ngay trên trang cho khỏi tưởng web hỏng.
+  if (location.protocol === 'file:') {
+    document.querySelector('main').prepend(el('p', 'local-note',
+      'Đang mở file trong máy nên YouTube sẽ báo “Lỗi 153”. Xem thử trên ' +
+      'https://dangtthuynhi.github.io hoặc mở bằng Live Server thì video chạy bình thường.'));
+  }
+
   if (!videos.length) {
     $('count').textContent = '(0)';
     $('search').hidden = true;
@@ -427,9 +446,18 @@
 
   function embedUrl(v, s) {
     if (s === 'youtube') {
-      return 'https://www.youtube-nocookie.com/embed/' + v.yt + '?autoplay=1&rel=0&playsinline=1&hl=vi';
+      // origin: báo thêm cho YouTube trang nào đang nhúng, phòng khi trình duyệt chặn Referer
+      const origin = /^https?:$/.test(location.protocol)
+        ? '&origin=' + encodeURIComponent(location.origin) : '';
+      return 'https://www.youtube-nocookie.com/embed/' + v.yt +
+             '?autoplay=1&rel=0&playsinline=1&hl=vi' + origin;
     }
     return 'https://geo.dailymotion.com/player/' + DM_PLAYER + '.html?video=' + v.dm;
+  }
+
+  function watchUrl(v, s) {
+    return s === 'youtube' ? 'https://www.youtube.com/watch?v=' + v.yt
+                           : 'https://www.dailymotion.com/video/' + v.dm;
   }
 
   // Chưa bấm phát thì chỉ hiện ảnh bìa, để trang mở nhanh trên điện thoại
@@ -449,7 +477,7 @@
     }
     const b = el(linkOut ? 'a' : 'button', 'facade');
     if (linkOut) {
-      b.href = 'https://www.dailymotion.com/video/' + cur.dm;
+      b.href = watchUrl(cur, 'dailymotion');
       b.target = '_blank';
       b.rel = 'noopener';
       b.setAttribute('aria-label', 'Mở video trên Dailymotion: ' + cur.title);
@@ -494,9 +522,12 @@
       b.setAttribute('aria-pressed', String(s === src));
       b.title = has(cur, s) ? 'Xem trên ' + LABEL[s] : 'Video này chưa có trên ' + LABEL[s];
     });
+    $('openLink').href = watchUrl(cur, src);
+    $('openLink').textContent = 'Mở trên ' + LABEL[src] + ' ↗';
     const other = otherOf(src);
-    $('watchHint').hidden = !has(cur, other);
-    $('watchHint').textContent = 'Video không lên? Bấm qua ' + LABEL[other] + ' thử nha.';
+    $('watchHint').textContent = has(cur, other)
+      ? 'Video không lên? Bấm qua ' + LABEL[other] + ' thử, hoặc mở thẳng trên ' + LABEL[src] + ' nha.'
+      : 'Video không lên? Bấm “Mở trên ' + LABEL[src] + '” để xem thẳng bên đó nha.';
   }
 
   document.querySelectorAll('.src').forEach((b) => b.addEventListener('click', () => {
